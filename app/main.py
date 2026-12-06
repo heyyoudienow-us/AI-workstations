@@ -309,11 +309,11 @@ class WorkstationApp:
     def _load_chat_history(self) -> None:
         messages = self.store.list_chat_messages(limit=100)
         if not messages:
-            self._append_chat_text("COMMAND AI\\nReady to help. Send a message to begin.\\n\\n")
+            self._append_chat_text("COMMAND AI\nReady to help. Send a message to begin.\n\n")
             return
         for item in messages:
             label = "YOU" if item["role"] == "user" else "COMMAND AI"
-            self._append_chat_text(label + "\\n" + item["content"] + "\\n\\n")
+            self._append_chat_text(label + "\n" + item["content"] + "\n\n")
 
     def _append_chat_text(self, content: str) -> None:
         self.chat_history.configure(state="normal")
@@ -329,7 +329,7 @@ class WorkstationApp:
             return
         self.chat_entry.delete(0, "end")
         self.store.add_chat_message("user", message)
-        self._append_chat_text("YOU\\n" + message + "\\n\\nCOMMAND AI\\nThinking...\\n\\n")
+        self._append_chat_text("YOU\n" + message + "\n\nCOMMAND AI\nThinking...\n\n")
         self.chat_busy = True
         self.send_button.configure(state="disabled")
         self.chat_status.configure(text="CONNECTING TO OPENAI — " + DEFAULT_MODEL, fg=CYAN)
@@ -351,10 +351,10 @@ class WorkstationApp:
         self.send_button.configure(state="normal")
         if error:
             self.chat_status.configure(text="AI REQUEST FAILED — CHECK API / CONNECTION", fg=YELLOW)
-            self._append_chat_text("COMMAND AI ERROR\\n" + error + "\\n\\n")
+            self._append_chat_text("COMMAND AI ERROR\n" + error + "\n\n")
         else:
             self.chat_status.configure(text="OPENAI CONNECTED — " + DEFAULT_MODEL, fg=GREEN)
-            self._append_chat_text("COMMAND AI\\n" + str(reply) + "\\n\\n")
+            self._append_chat_text("COMMAND AI\n" + str(reply) + "\n\n")
     def _add_task(self) -> None:
         title = self.task_entry.get().strip()
         if not title:
