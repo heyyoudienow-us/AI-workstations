@@ -69,7 +69,7 @@ Stages are planned, not claimed as completed. Do not skip safety and persistence
 
 ## Current status
 
-Requirements and architecture are documented, and the desktop shell now includes an initial text-only OpenAI Responses API adapter with locally persisted chat history. The user has configured an API key in the Windows environment; a live request and Windows runtime test are still pending. Agent execution, GitHub synchronization from inside the app, and hardware control are not connected. No new agent access has been granted. No auto-start, scheduled task, service, or background launcher was added.
+Requirements and architecture are documented. The dashboard chat now uses a first local-only Ollama adapter by default (`qwen3:8b` target); it contacts only the loopback API and has no cloud fallback. The existing OpenAI adapter remains in the source but is not called by the dashboard. The local runtime and model have not yet been installed/downloaded, and tests and Windows inference are still unverified. Agent execution, GitHub synchronization from inside the app, and hardware control are not connected. No new agent access has been granted. No Windows startup settings, scheduled tasks, services, or background launchers have been changed.
 
 ## Documentation
 
