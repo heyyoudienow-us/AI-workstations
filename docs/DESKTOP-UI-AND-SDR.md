@@ -215,3 +215,44 @@ Possible shareable capabilities, each independently configurable:
 
 Use "distributed platform", "Windows-hosted network environment", or "personal mesh platform" rather than claiming the first release is a new operating system. The architecture can feel OS-like while remaining an installable Windows application.
 
+## Governance model: founder-led, decentralized operation
+
+The user wants to retain primary control as the founder/project owner, with the ability to oversee, coordinate, diagnose, maintain, and repair the platform. At the same time, connected members should not have arbitrary capability restrictions merely because they joined the network.
+
+Adopt **centralized governance with decentralized operation**.
+
+### Founder / platform administrator authority
+
+The founder's administrative console should support:
+- Publish and approve official platform releases, updates, and network-wide policy templates.
+- View network health, connected nodes, service status, task queues, agent status, and diagnostic reports.
+- Coordinate shared projects and assign tasks to participating agents when the relevant member has opted in.
+- Manage network membership, invitations, roles, and platform-level configuration.
+- Revoke network credentials or suspend a compromised node from the shared network.
+- Request diagnostics and repair actions, with owner approval required for actions that modify another member's machine.
+- Maintain recovery documentation, signed releases, backups, and a safe rollback process.
+
+Founder authority governs the shared platform and network membership. It does not silently grant access to a member's private files, credentials, accounts, devices, or unrestricted execution on their PC.
+
+### Member autonomy and capabilities
+
+- Each member retains full ordinary use of their own Windows computer.
+- Network membership must not impose artificial CPU/GPU, application, or local-computing restrictions. Shared resource use is controlled by the owner of that machine.
+- Members can choose to contribute compute, storage, agents, files, SDR links, or internet gateway capacity; sharing is optional and separately scoped.
+- Members can run their own local tasks and services without requiring the founder's computer to be online, subject to their own device and network availability.
+- Members can leave the network and revoke permissions. The platform must clearly explain which shared services will stop when they leave.
+- A member may grant the founder a delegated support/maintenance role with specific scopes and expiration; no hidden administrator backdoor.
+
+### Failure recovery and safety
+
+- Use decentralized peer communication and local persistence so the founder's PC is not a single point of failure for all local operations.
+- Founder console may coordinate when online; elected or configured fallback coordination can be considered later, with transparent authority and audit rules.
+- Separate platform-wide policies from each node's local security boundary.
+- Require explicit approval for remote code execution, file deletion, OS settings changes, driver installation, firewall/routing changes, radio transmission, and other high-impact actions.
+- All administrative actions must be authenticated, authorized, logged, attributable, and revocable.
+- Provide health checks, signed update packages, staged rollout, backups, and rollback so the founder can repair the platform without silently taking control of member computers.
+
+### Important distinction
+
+"Do not limit their capabilities" means the platform should not arbitrarily cripple a member's own computer or prevent them from using their own AI agents and applications. It does not mean one member can access another member's private resources without consent. Full participation and strong per-owner permission boundaries are compatible.
+
