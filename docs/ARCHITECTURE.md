@@ -182,3 +182,34 @@ Use the user's recorded PC profile as a planning baseline, not as proof that res
 ## Build order
 
 Implement safety/lifecycle and persistence before enabling autonomous provider execution. Add shared memory, then the Command AI planner/scheduler and agent adapters. Add worker, verifier, and fixer loops with bounded retries and evidence-based completion. Add provider integrations incrementally and test each one against published limits.
+
+
+## Expanded platform architecture: computing, engineering, and communications ecosystem
+
+The architecture is intended to grow beyond AI-provider orchestration into a modular computing and communications platform. These are target subsystems and interfaces; they are not implemented merely because they are documented here.
+
+### Target subsystem boundaries
+
+- **Software engineering workspace:** approved project roots, source editing, build/compile adapters, test runners, artifact packaging, previews, deployment gates, and rollback/checkpoint support. Read, write, execute, install, and deploy are separate permission scopes.
+- **Computer operations layer:** resource inventory and monitoring, diagnostics, approved command execution, and hardware adapters. No unrestricted shell, driver, or device access is implied.
+- **Distributed node service:** authenticated peer identity, encrypted connections, capability advertisement, owner-defined contribution limits, task dispatch, health monitoring, and revocation.
+- **Shared storage and services:** opt-in storage, messaging, local discovery, and service hosting with quotas, encryption, integrity checks, retention rules, and clear ownership.
+- **Communications adapters:** modular interfaces for future SDR transmit/receive, wireless point-to-point, mesh, and store-and-forward technologies. Start with simulated devices; add real hardware only after compatibility and permissions are established.
+- **Gateway and routing service:** optional bridges from community networks to available upstream internet connections. Gateways must be independently consented, isolated from private LAN resources, rate-limited, observable, and revocable.
+- **Governance and operations:** founder-led platform stewardship alongside member control of local devices and contributions; authenticated and logged administrative actions, staged releases, health checks, and rollback.
+
+### Network resilience model
+
+The network should provide useful local communication and services without requiring public internet connectivity. When an authorized upstream gateway is available, nodes may route eligible traffic toward public internet destinations according to published policies. Multiple independently operated gateways reduce single points of failure.
+
+A peer mesh, radio link, or community overlay does not by itself provide access to the public internet. Public destinations require an upstream connection, adequate capacity, and compliance with provider terms and applicable law. Gateway participation is opt-in; no member's internet connection is shared by default.
+
+### Trust and control boundaries
+
+Each node owner controls which resources are contributed: selected folders, storage quotas, compute ceilings, named services, approved devices, and optional gateway capacity. Permissions are least-privilege, visible, attributable, time/scope limited where practical, and revocable. There is no hidden administrator backdoor. Founder maintenance access to another member's system must be explicitly delegated and logged.
+
+AI-assisted self-maintenance may inspect, diagnose, prepare patches, run approved tests, and recommend rollback. It must not bypass owner permissions or silently modify another member's operating system, network routes, firewall, keys, or radio configuration. High-impact changes require explicit approval.
+
+### Development sequence for the expanded vision
+
+Build the safe desktop shell, permission engine, persistent state, and software workspace first. Then implement shared memory and multi-agent orchestration; add provider and local tool adapters; add resource monitoring and controlled software build/test workflows; prototype peer identity and local networking; and only then evaluate storage, gateways, and real SDR/radio integrations. Each stage requires tests and a clear implemented-versus-planned status.
