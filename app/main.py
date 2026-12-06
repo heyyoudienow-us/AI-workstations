@@ -13,10 +13,9 @@ class WorkstationApp:
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
         self.store = Store()
-        self.state = self.store.get_state()
-        if self.state not in self.STATES:
-            self.state = "Stopped"
-            self.store.set_state(self.state)
+        # A previous crash or forced close must never resume a session automatically.
+        self.state = "Stopped"
+        self.store.set_state(self.state)
         self.root.title("AI Workstation")
         self.root.geometry("1000x680")
         self.root.minsize(820, 560)
