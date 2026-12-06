@@ -1,8 +1,21 @@
 # AI Workstation Build Log
 
+## 2026-12-06 — Shared agent memory architecture added
+
+- User clarified that AI agents need to read and write shared GitHub records so one agent can continue another agent's work without lengthy conversational explanations.
+- Added docs/SHARED-AGENT-MEMORY.md defining GitHub as the durable shared memory for authorized agents.
+- Specified agent read-before-work and write-after-milestone protocols.
+- Defined proposed canonical memory layout for project state, tasks, agent identities, append-only events, decisions, artifacts, and provider limits.
+- Defined structured task fields, event provenance, handoff records, and verification states.
+- Added concurrency safeguards: task leases, unique IDs, per-task records, SHA/branch checks, and conflict reconciliation.
+- Added least-privilege agent access, user-controlled permissions, public-repository privacy restrictions, and untrusted-content handling.
+- Updated architecture, project state, and design decisions to make shared memory a core requirement.
+- **Implementation status:** design/specification only. Operational memory records, GitHub adapter, agent authentication/leases, synchronization UI, and automated agent read/write workflow are not implemented.
+- **Access status:** no new agents were connected or granted permissions by these documentation changes.
+
 ## 2026-12-06 — GitHub project baseline and build specification
 
-- Located and verified the user's repository: `heyyoudienow-us/AI-workstations`, default branch `main`.
+- Located and verified the user's repository: heyyoudienow-us/AI-workstations, default branch main.
 - User explicitly authorized overwriting the existing short README to log the AI build.
 - Expanded project scope into a central manager for cloud AI providers and local agents.
 - Recorded the workstation baseline: Windows 11 build 26300.10075; Intel Core i9-9900K; NVIDIA RTX 3060 12 GB; 31.9 GB RAM with verified 2×16 GB Corsair 3200 MT/s kit; ASUS PRIME Z390-A; 67-inch 4K 120 Hz display.
@@ -16,4 +29,4 @@
 
 ## Next session starting point
 
-Choose the initial application language/framework, then define the lifecycle state machine and permission model before writing the desktop shell. Keep the app manual-start only.
+Choose the initial application language/framework, then define the lifecycle state machine and permission model before writing the desktop shell. Keep the app manual-start only. Shared agent memory is now a core requirement and must be designed into the early persistence/orchestration stages.
