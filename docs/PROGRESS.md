@@ -1,7 +1,15 @@
 # AI Workstation Build Log
 
-## 2026-12-06 — Command AI multi-agent delegation and quality loop specified
+## 2026-12-06 — Command AI orchestration schemas and rules defined
+- Added version 1.0 JSON Schema contracts for parent jobs, task records, agent registry entries, verification reports, and audit events under schemas/.
+- Task contract includes DAG dependencies, role, acceptance criteria, permission scopes, owned paths, artifacts, lease/heartbeat, retry count, evidence, and verification state.
+- Agent contract includes capabilities, roles, health, permission scopes, context/token limits, transfer limits, concurrency, quota, and source/verification timestamps.
+- Verification contract records independent reviewer identity, per-criterion evidence, findings, fixer linkage, and re-review lineage.
+- Added docs/ORCHESTRATION-RULES.md covering adaptive team sizing, eligibility checks, parallel DAG scheduling, ownership/leases, worker-verifier-fixer loop, failure recovery, safety gates, completion rules, and provider-neutral adapter interface.
+- Updated canonical task and shared project state.
+- **Implementation status:** schemas and rules only. No application validator, scheduler, dispatcher, adapter, or agent execution has been built.
 
+## 2026-12-06 — Command AI multi-agent delegation and quality loop specified
 - User requested that the local Command AI assign work to other AI agents to speed up processes.
 - Recorded adaptive team sizing: one agent for small jobs, worker plus verifier for normal jobs, parallel independent work for larger jobs, and all eligible agents only when safe partitioning and capacity justify it.
 - Defined Command AI as manager/dispatcher, with worker/builder, independent verifier/reviewer, and fixer/corrector roles.
@@ -11,7 +19,6 @@
 - **Implementation status:** specification only. No task scheduler, dispatcher, provider adapter, worker/verifier/fixer automation, or multi-agent execution has been built or enabled.
 
 ## 2026-12-06 — Shared agent memory architecture added
-
 - User clarified that AI agents need to read and write shared GitHub records so one agent can continue another agent's work without lengthy conversational explanations.
 - Added docs/SHARED-AGENT-MEMORY.md defining GitHub as the durable shared memory for authorized agents.
 - Specified agent read-before-work and write-after-milestone protocols.
@@ -24,7 +31,6 @@
 - **Access status:** no new agents were connected or granted permissions by these documentation changes.
 
 ## 2026-12-06 — GitHub project baseline and build specification
-
 - Located and verified the user's repository: heyyoudienow-us/AI-workstations, default branch main.
 - User explicitly authorized overwriting the existing short README to log the AI build.
 - Expanded project scope into a central manager for cloud AI providers and local agents.
@@ -38,5 +44,4 @@
 - **Machine status:** no local PC settings, startup entries, scheduled tasks, services, or installed software were changed by this documentation work.
 
 ## Next session starting point
-
-Choose the application language/framework, then define the lifecycle and permission schemas plus shared-memory/task schemas. Build the safe persistence and GitHub memory layer before enabling multi-agent dispatch. Keep manual launch only.
+Choose the application language/framework, then implement lifecycle and permission foundations, schema validation, persistent task state, and the GitHub shared-memory layer before enabling multi-agent dispatch. Keep manual launch only.
