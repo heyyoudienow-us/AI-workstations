@@ -297,3 +297,8 @@ Before implementation of public gateway routing, research carrier/ISP terms, Sta
 
 The product remains a Windows-hosted application/platform, not a replacement operating system. It should be installable by ordinary users and run with explicit, owner-controlled permissions.
 
+## Main-page Command AI chat requirement (confirmed 2026-12-06)
+
+The user explicitly wants a Command AI chat window on the main page/dashboard. It must support entering instructions, asking questions, assigning work, and seeing Command AI responses without navigating away from the dashboard. The initial UI may use a clearly labeled local placeholder until a provider is configured; it must never imply that a live AI agent is connected when it is not.
+
+A separate local Tkinter chat-interface prototype has been generated to demonstrate this layout. It is not yet integrated with the repository's existing Stage 1 application. Preserve the current Stage 1 implementation and integrate the chat panel into it deliberately, reusing its persistence and lifecycle code rather than replacing it with the standalone prototype.
