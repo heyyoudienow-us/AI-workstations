@@ -89,8 +89,8 @@ class WorkstationApp:
         self._label(header, "FOUNDER CONTROL  |  MANUAL LAUNCH ONLY", 9,
                     GREEN, True, bg=BG).pack(side="right")
 
-        controls = tk.Frame(self.root, bg=BG, padx=18, pady=(0, 10))
-        controls.pack(fill="x")
+        controls = tk.Frame(self.root, bg=BG, padx=18, pady=0)
+        controls.pack(fill="x", pady=(0, 10))
         self.start_button = self._button(controls, "▶  START", self._start, "#087f50")
         self.pause_button = self._button(controls, "Ⅱ  PAUSE", self._pause, "#075f9d")
         self.resume_button = self._button(controls, "▶  RESUME", self._resume, "#087f50")
