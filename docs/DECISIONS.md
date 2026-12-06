@@ -29,3 +29,6 @@ Mark work as planned, in progress, tested, or verified. Never report builds, tra
 
 ## D-010 — Preserve existing work
 Inspect before modifying. Preserve working configurations and drafts. Destructive changes require explicit approval and a recoverable backup where feasible.
+
+## D-011 — GitHub is shared memory for authorized agents
+GitHub is the durable shared project memory. Every connected agent must read the current project state and relevant task/decision records before working, then write concise structured progress, evidence, blockers, and next actions. The Workstation remains the orchestrator and permission authority. Each agent requires separately authorized least-privilege access. Use task ownership leases, append-only events, and conflict-safe writes. Public repository data must not contain secrets or sensitive personal information. This is an architectural requirement; the adapter and automated workflow are not implemented yet.
