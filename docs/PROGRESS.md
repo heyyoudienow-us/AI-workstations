@@ -60,3 +60,11 @@
 
 ## Next session starting point
 Choose the application language/framework, then implement lifecycle and permission foundations, schema validation, persistent task state, and the GitHub shared-memory layer before enabling multi-agent dispatch. Keep manual launch only.
+
+## 2026-12-06 — Main-page Command AI chat interface prototype created
+- Created a separate local Tkinter interface prototype with a dedicated Command AI chat window on the main dashboard, local conversation persistence, visible lifecycle controls, agent/project panels, and deny-by-default permission indicators.
+- Prototype files are available in the generated local archive AI_Workstation_Desktop_Prototype.zip; they have not been committed as the production app/ implementation.
+- The existing Stage 1 application in app/ was preserved. The new prototype is a visual/interaction direction for the next integration step, not a replacement, because it uses a separate simplified data store and its lifecycle buttons are demo-only.
+- Limitations: no AI provider is connected; chat replies are fixed local placeholders; no agents, task execution, device access, network access, or SDR integration are active. The prototype has not yet been run on the user's Windows PC.
+- Safety: manual launch only; starts Stopped; no startup entry, scheduled task, service, or background launcher; chat history remains local.
+- Next: reconcile the chat UI with the existing Stage 1 app/store.py and lifecycle implementation, add tests, then verify on Windows before calling it integrated.
