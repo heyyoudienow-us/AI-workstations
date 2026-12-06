@@ -1,0 +1,10 @@
+{
+"$schema":"https://json-schema.org/draft/2020-12/schema","title":"AI Workstation Audit Event","type":"object","additionalProperties":false,
+"required":["schema_version","event_id","event_type","occurred_at","actor_id","job_id","summary"],
+"properties":{
+"schema_version":{"const":"1.0"},"event_id":{"type":"string","pattern":"^EVT-[A-Z0-9-]+$"},
+"event_type":{"enum":["job_created","job_planned","task_created","task_assigned","task_started","task_heartbeat","task_blocked","task_completed","verification_started","verification_passed","verification_failed","fix_assigned","task_reverified","permission_requested","permission_granted","permission_denied","approval_requested","approval_granted","approval_denied","agent_unavailable","quota_exhausted","retry_scheduled","job_paused","job_resumed","job_stopped","job_completed","conflict_detected","handoff_created"]},
+"occurred_at":{"type":"string","format":"date-time"},"actor_id":{"type":"string"},"job_id":{"type":"string"},"task_id":{"type":["string","null"]},
+"correlation_id":{"type":["string","null"]},"summary":{"type":"string"},"evidence_refs":{"type":"array","items":{"type":"string"}},
+"previous_record_sha":{"type":["string","null"]},"contains_sensitive_data":{"const":false}
+}}
