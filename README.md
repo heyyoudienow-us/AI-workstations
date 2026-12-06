@@ -78,3 +78,21 @@ Project requirements, architecture, and shared-agent-memory design are documente
 - [Shared agent memory design](docs/SHARED-AGENT-MEMORY.md)
 - [Design decisions](docs/DECISIONS.md)
 - [Build progress log](docs/PROGRESS.md)
+
+
+## Expanded long-term vision: an AI-powered computing and communications ecosystem
+
+The project is broader than an AI desktop assistant or coding tool. The long-term product is an **AI-powered, self-developing computing and communications ecosystem**: a Windows-hosted platform where coordinated AI agents can create and maintain software, operate user-authorized hardware, coordinate distributed computing and storage, build communications services, and help develop a community-powered independent backup network.
+
+Its intended capability areas are:
+
+- **Software engineering environment:** create, edit, build, compile, test, package, deploy, and maintain software on explicitly approved local drives and workspaces.
+- **Coordinated AI teams:** delegate research, implementation, review, correction, and verification to specialized agents, with evidence-based completion.
+- **Computer and hardware operations:** monitor and manage approved local resources and connected devices through scoped, audited interfaces.
+- **Distributed community computing:** connect participating nodes for opt-in compute, storage, services, and information sharing.
+- **Communications infrastructure:** integrate future SDR, wireless, mesh, and store-and-forward technologies where technically and legally appropriate.
+- **Resilient internet access:** connect community networks through independently operated upstream gateways when available, while retaining local communications and services during upstream outages.
+
+This is a long-term vision, not a claim that these capabilities already exist. Implementation must proceed in safe, testable stages. The application remains manually launched, permission-controlled, transparent, and revocable. It must not gain silent access to member devices or run unattended in the background.
+
+The platform is intended to be founder-led in project stewardship while preserving participating members' control over their own computers, data, devices, and contributions. Community governance and technical mechanisms will be designed as the network matures.
