@@ -81,3 +81,12 @@ Choose the application language/framework, then implement lifecycle and permissi
 - Fixed a Tkinter startup exception in `app/main.py`: the controls frame passed a tuple to the `pady` widget-constructor option, which accepts a single screen-distance value. The frame now uses `pady=0`, and the vertical spacing tuple is applied correctly through `.pack(pady=(0, 10))`.
 - This addresses the reported `TclError: bad screen distance "0 10"` on Windows/Python 3.12.
 - **Status:** hotfix committed to main. User should download a fresh ZIP after this commit. Full Windows runtime verification remains pending.
+
+## 2026-12-06 — First OpenAI-backed Command AI chat integration
+- Added `app/command_ai.py`, a provider adapter that reads `OPENAI_API_KEY` from the Windows process environment and calls the OpenAI Responses API over HTTPS using Python's standard library; no API key is stored in the repository.
+- Added SQLite-backed chat message persistence to `app/store.py`.
+- Connected the dashboard Send action to the provider adapter in a background thread so the Tkinter interface remains responsive; added request status, error display, and chat-history restoration.
+- The adapter is text-only: it does not execute shell commands, access files, control hardware, grant permissions, or dispatch agents. Those capabilities remain unimplemented and denied.
+- User configured the API key locally in Windows and opened a fresh command shell. No key value was shared with ChatGPT or committed.
+- **Status:** integration source committed to `main`; no live API request or Windows runtime test has yet been completed. API use may incur separate platform charges. Model access, account billing, network connectivity, and API key validity still need to be confirmed by a test message.
+- **Next:** download the latest `main` ZIP, launch manually from the fresh shell, send a harmless test message, and fix any runtime/API errors based on the exact error text.
