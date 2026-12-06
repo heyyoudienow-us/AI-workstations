@@ -1,7 +1,7 @@
 """Dark, manually launched AI Workstation dashboard.
 
-The UI is a local shell only: no provider, agent, network, hardware, or SDR
-operations are connected. All powerful permissions remain disabled.
+The UI includes an optional text-only OpenAI chat connection. Agent execution,
+network, hardware, and SDR operations are not connected. Powerful permissions remain disabled.
 """
 from __future__ import annotations
 
@@ -117,7 +117,7 @@ class WorkstationApp:
         footer = tk.Frame(self.root, bg="#03101e", padx=16, pady=8)
         footer.pack(fill="x", side="bottom")
         self.footer_label = self._label(
-            footer, "●  AI WORKSTATION LOCAL SHELL  |  No agents or providers connected",
+            footer, "●  AI WORKSTATION  |  Text AI available when API key is configured; no agents connected",
             9, GREEN, True, bg="#03101e")
         self.footer_label.pack(side="left")
         self._label(footer, "Permissions: DENY BY DEFAULT", 9, MUTED,
