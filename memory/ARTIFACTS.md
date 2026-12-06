@@ -12,3 +12,5 @@ Use links to canonical files and commits rather than duplicating large artifacts
 | [Progress log](../docs/PROGRESS.md) | Verified project history | Documented |
 
 No application executable or source-code artifact is currently registered here.
+
+| [Command AI chat UI prototype (local ZIP)](../) | Separate local Tkinter dashboard prototype with main-page chat; not yet committed into app/ | Generated locally; integration pending |
