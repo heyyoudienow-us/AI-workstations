@@ -164,3 +164,54 @@ Do not pick a radio, antenna, frequency, protocol, or transmit power yet. First 
 
 Prototype the network stack and offline local services using simulated links first. Then select lawful hardware and test with explicit user authorization.
 
+## Expanded product vision: Windows-hosted distributed platform for trusted friends
+
+The user clarified the long-term goal:
+- The product should install and run on Windows rather than requiring friends to install a replacement operating system.
+- The user currently has Starlink internet and wants their connection to be an optional internet gateway for the network.
+- Friends should be able to install the application on their own computers and join a shared network.
+- Members may optionally share information, files, AI capabilities, computing resources, and/or internet connectivity with one another.
+- The user describes the broader vision as closer to an operating environment/platform than a conventional standalone app.
+
+### Product positioning
+
+Build a Windows-hosted distributed platform / personal network environment. It may provide an integrated desktop shell, dashboard, services, agent orchestration, resource sharing, and network management, while Windows remains the host operating system. Do not require a custom bootable OS or replacement of Windows for the initial product.
+
+Keep core services modular and independently testable. Consider a future optional lightweight Linux appliance or dedicated node only if there is a clear later need; it is not part of the initial Windows product requirement.
+
+### Trusted peer network
+
+Design an opt-in, authenticated peer network in which each installed node has its own identity and owner-controlled permissions.
+
+Possible shareable capabilities, each independently configurable:
+- Selected folders/files and shared workspaces.
+- Messaging and network services.
+- AI agents and explicitly assigned tasks.
+- CPU/GPU or other compute capacity, with resource ceilings.
+- Internet gateway access through a member's connection (including the user's Starlink connection).
+- Approved SDR/radio network links and services.
+
+**No blanket or implicit access:** joining the network must not expose a member's entire computer, private files, credentials, accounts, microphone/camera, or devices. Every share must be scoped, visible, revocable, and logged. Use least privilege, per-peer authorization, encryption, authentication, and clear consent flows. A friend must be able to join without sharing anything beyond the minimum network participation required.
+
+### Optional internet gateway sharing
+
+- A member may advertise an optional gateway service; the owner must explicitly enable it and set limits.
+- Other members request access; gateway owner approves/revokes and can set bandwidth, time, device, and traffic limits.
+- The gateway must not silently route all traffic or expose private LAN devices. Use explicit routing policies, firewall isolation, and audit visibility.
+- Explain that internet sharing can expose the gateway owner to traffic and legal/ISP policy consequences; do not enable by default.
+- Starlink is an upstream internet source, not a radio link itself. A gateway can bridge the local peer network to Starlink when configured and online.
+- When all upstream internet paths are unavailable, local services and peer-to-peer communications continue where a network path exists, but public internet destinations remain unreachable.
+
+### Installation and trust experience
+
+- Provide a straightforward Windows installer and normal desktop application launch.
+- Manual start by default; no Windows auto-start, scheduled task, unattended service, or background agent unless the user later explicitly approves a separately described option.
+- First-run setup explains node identity, network membership, what joining does and does not share, and asks for explicit permission per capability.
+- Include a visible sharing dashboard showing peers, granted scopes, active transfers, gateway users/usage, agent assignments, and revoke controls.
+- Support easy leave/disconnect and immediate revocation of a peer's access.
+- Never store passwords or private keys in the public repository; use secure local credential/key storage.
+
+### Terminology
+
+Use "distributed platform", "Windows-hosted network environment", or "personal mesh platform" rather than claiming the first release is a new operating system. The architecture can feel OS-like while remaining an installable Windows application.
+
