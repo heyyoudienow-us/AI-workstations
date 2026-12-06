@@ -36,11 +36,34 @@ Use immutable task IDs and explicit artifact/interface contracts. Prefer separat
 
 If the same agent performs worker and verifier roles, set independent_review=false and disclose reduced independence. High-risk work requires a separate reviewer unless the user explicitly approves an exception.
 
+## Founder / owner policy control and overrides
+
+The authenticated founder/primary administrator must be able to change configurable Command AI and agent operating limits by direct instruction to the Command AI. This is an intentional control feature, not an exception to be blocked by an agent vote.
+
+Examples include changing concurrency ceilings, task retry limits, approved drive/folder scopes on the founder's own machine, CPU/GPU budgets, agent roles, project restrictions, and which operations require an additional confirmation. The Command AI should:
+1. Identify the exact setting and affected agents, tasks, devices, or nodes.
+2. Explain material effects, risks, and whether active work will be interrupted.
+3. Apply the requested change after confirming the instruction is an authenticated founder command and any required scope is clear.
+4. Record the prior value, new value, requesting administrator, reason, time, affected scope, and result in an auditable event.
+5. Verify the change took effect and report it.
+
+Do not require approval from the AI agents being governed. Agents may advise, warn, or request clarification, but cannot veto an authorized founder policy change. For an ambiguous or broad instruction, ask one focused clarification rather than guessing.
+
+**Authority boundaries:**
+- The founder can change configurable limits and grant elevated permissions on devices and resources the founder owns or administers.
+- The founder cannot use a platform-wide override to bypass another node owner's local consent, access private resources they have not shared, or silently take control of another person's computer. Each node owner retains authority over their own device and contributions.
+- A founder override does not make an unlawful, technically impossible, or provider-prohibited operation permissible. The system must report such constraints honestly.
+- Do not let an AI agent grant itself permissions, alter its own authority, erase audit records, or impersonate the founder.
+- Keep an independent, locally enforced emergency stop and recovery path. A policy change must not silently disable the user's ability to pause or stop the system.
+- High-impact changes should be scoped and logged. Show a clear impact summary before applying changes that could cause data loss, expose private data, affect other members, or make the system difficult to recover.
+
+The goal is **strong founder control over the platform's configurable policies, combined with each participant's control over their own machine**.
+
 ## Failure and re-planning
 On timeout, outage, agent unavailability, quota exhaustion, malformed output or lease expiry: checkpoint, record an event, decide whether retry is safe, then reassign to another eligible agent or ask the user. Retries are bounded. Never duplicate a non-idempotent external action without checking whether the first attempt took effect.
 
 ## Permission and lifecycle gates
-Permissions are deny-by-default and enforced by the local Workstation, not by agent-authored task data. External dispatch, network access, file writes, software execution, hardware control, system changes and destructive actions require applicable user-approved scopes. A task cannot widen its own permissions.
+Permissions are deny-by-default and enforced by the local Workstation, not by agent-authored task data. External dispatch, network access, file writes, software execution, hardware control, system changes and destructive actions require applicable user-approved scopes. A task cannot widen its own permissions. Founder-authorized policy changes use the override procedure above; agent-generated requests never count as founder authorization.
 
 Manual launch only: no Windows auto-start, scheduled task, unattended service or silent background launch. Pause stops new dispatch and checkpoints safely; Resume requires explicit user action; Stop prevents further work until manually restarted. These controls apply to child tasks and provider calls.
 
