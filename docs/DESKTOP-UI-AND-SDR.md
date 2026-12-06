@@ -112,3 +112,55 @@ Do not choose hardware, frequencies, protocols, or transmit power until the user
 5. Add transmit preparation, regulatory/configuration checks, explicit user approval, and audit logging.
 6. Prototype the user's radio-network concept in a controlled, lawful test environment before considering wider deployment.
 
+## User's clarified primary objective: resilient independent radio network
+
+The user confirms the goal is **both**:
+1. An independent network that continues operating locally when ordinary internet service is unavailable.
+2. A gateway path that can connect that network to the public internet whenever an upstream connection is available.
+
+This should be treated as a resilient communications/networking subsystem integrated into the AI Workstation, not merely an SDR demonstration.
+
+### Intended operating modes
+
+- **Connected mode:** Local radio-network nodes exchange data and, where configured, reach the public internet through an authorized gateway.
+- **Offline mode:** Local nodes continue providing supported local services without internet, such as messaging, file transfer, local status/telemetry, and access to locally hosted resources.
+- **Degraded mode:** When links or nodes fail, the network should preserve queued messages and retry or route them over available authorized paths.
+- **Store-and-forward:** Messages and data can be retained and delivered when a route becomes available; include expiry, priority, integrity checks, and duplicate handling.
+
+### Architectural direction
+
+Keep network services independent from the SDR hardware adapter. Define modular layers for:
+- Radio device drivers/adapters.
+- Physical/link layer selected for the chosen hardware and lawful band.
+- Network routing/mesh or point-to-point transport.
+- Local naming/discovery and authentication.
+- Messaging, file transfer, and local services.
+- Optional internet gateway with explicit firewalling, routing, and user approval.
+- AI monitoring/diagnostics and user-visible network dashboard.
+
+The system should not assume that a radio link can carry ordinary high-speed internet traffic. Compare realistic data rates, latency, range, reliability, antenna requirements, spectrum access, and regulatory conditions. A low-rate resilient messaging network and a higher-throughput local network may require different radios or links.
+
+### Resilience and security requirements
+
+- Local core services must not depend on cloud APIs or public DNS to function offline.
+- Cache essential documentation, configuration, and selected user-approved resources locally.
+- Encrypt private network traffic where supported and use authenticated nodes; do not treat radio range as a security boundary.
+- Provide node identity, key management, revocation, access controls, and audit records.
+- Prevent the gateway from unintentionally exposing private local services to the public internet.
+- Queue and retry safely across outages; avoid loops, unbounded retries, and duplicate delivery.
+- Display connectivity state, reachable nodes, link quality, queue depth, route status, and gateway status.
+- AI may diagnose and recommend network changes. Changes affecting routing, firewall rules, radio settings, keys, or transmission require scoped permissions and approval.
+
+### Questions to resolve before selecting radio hardware
+
+Do not pick a radio, antenna, frequency, protocol, or transmit power yet. First establish:
+- Intended coverage: property, neighborhood, town, or wider region.
+- Expected number of nodes and users.
+- Required traffic: text/telemetry, voice, files, or general web traffic.
+- Desired data rates and acceptable latency.
+- Fixed, mobile, or portable nodes.
+- Available power and antenna locations.
+- Operating jurisdiction and applicable operator/license requirements.
+
+Prototype the network stack and offline local services using simulated links first. Then select lawful hardware and test with explicit user authorization.
+
