@@ -78,6 +78,8 @@ Requirements and architecture are documented. The dashboard chat now uses a firs
 - [Shared agent memory design](docs/SHARED-AGENT-MEMORY.md)
 - [Design decisions](docs/DECISIONS.md)
 - [Build progress log](docs/PROGRESS.md)
+- [BrowserHost Windows test log](docs/BROWSERHOST-WINDOWS-TEST-LOG.md)
+- [ChatGPT browser bridge status](docs/CHATGPT-BROWSER-BRIDGE.md)
 
 
 ## Expanded long-term vision: an AI-powered computing and communications ecosystem
