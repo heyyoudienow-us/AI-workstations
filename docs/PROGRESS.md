@@ -1,3 +1,13 @@
+## 2026-12-06 — Stage 1 desktop foundation committed
+- Added a Python standard-library Tkinter desktop shell in `app/main.py`.
+- Added a local SQLite store in `app/store.py` for task records and lifecycle state; data is kept in the user's application-data directory, not in Git.
+- Added visible Start, Pause, Resume, and Stop controls, task entry/listing, and an agent activity panel that clearly reports no agents are connected.
+- Added `run.bat` for deliberate manual launch and a persistence unit test.
+- Added `docs/STAGE-1-DESKTOP-FOUNDATION.md` with scope, safety boundaries, and acceptance criteria.
+- No auto-start, scheduled task, service, network access, provider calls, hardware access, shell execution, or automatic task execution was added.
+- **Status:** source committed; not yet run or tested on the user's Windows machine. The unit test is committed but has not yet been executed in this environment.
+- **Next:** add automated CI test execution, run the app on the user's PC, correct any platform issues, then implement the permission engine before enabling powerful operations.
+
 # AI Workstation Build Log
 
 ## 2026-12-06 — Command AI orchestration schemas and rules defined
