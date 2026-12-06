@@ -70,5 +70,14 @@ def ask_command_ai(history: list[dict[str, str]], model: str = DEFAULT_MODEL) ->
 
     text = result.get("output_text", "").strip()
     if not text:
+        parts = []
+        for output_item in result.get("output", []):
+            if output_item.get("type") != "message":
+                continue
+            for content_item in output_item.get("content", []):
+                if content_item.get("type") == "output_text":
+                    parts.append(content_item.get("text", ""))
+        text = "\\n".join(parts).strip()
+    if not text:
         raise CommandAIError("The API returned no text. Check model access and try again.")
     return text
