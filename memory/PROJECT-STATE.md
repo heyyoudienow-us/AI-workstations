@@ -62,3 +62,13 @@ Define and initialize shared memory and multi-agent orchestration contracts.
 1. Integrate the main-page Command AI chat panel into the existing app/main.py and app/store.py architecture.
 2. Add tests for chat-history persistence and safe startup state.
 3. Verify the interface on the user's Windows PC before marking it runtime-tested.
+
+
+## 2026-12-06 — Local Command AI runtime verified; remote agent bridge initialized
+- User confirmed the Windows desktop app launches successfully.
+- User confirmed the app's START control launches its own local Ollama server successfully; the server is configured with OLLAMA_NO_CLOUD=1.
+- Local Command AI uses Qwen3:8b through the loopback Ollama API. The user confirmed it responds in the dashboard chat.
+- Registered ChatGPT as a remote planning/development/review agent operating through the GitHub connector during active ChatGPT sessions. It is not an always-on/background agent and cannot directly message the local model outside the shared records.
+- Initialized mailbox conventions under memory/INBOX and memory/OUTBOX for future manual message exchange.
+- **Not yet implemented:** local GitHub sync adapter, mailbox UI/actions, automated polling, agent authentication/leases, and direct live ChatGPT-to-Ollama communication.
+- **Next:** implement a manual Sync with GitHub action in the desktop app. It should fetch approved project state and inbox messages, show them to Command AI, and allow the user to review/approve outgoing messages before committing. No auto-sync or background polling.
