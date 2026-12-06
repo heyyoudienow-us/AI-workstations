@@ -56,6 +56,10 @@ The following references informed the implementation and next troubleshooting st
 - [WebView2 WinForms walkthrough / host-web communication](https://github.com/MicrosoftDocs/edge-developer/blob/main/microsoft-edge/webview2/get-started/winforms.md) — documents WebMessageReceived and window.chrome.webview.postMessage communication.
 - [MDN CSS overflow](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow) and [overflow-y](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow-y) — explain independent scroll containers and `overflow-y: auto`; guidance only, not yet applied to ChatGPT's sidebar.
 
+## Source-control boundary
+
+This checkpoint records the verified configuration, behavior, fixes, and research, but it does **not** yet contain the user's current local BrowserHost source project or the current local Python browser controller. The GitHub repository currently has `app/main.py`, but it does not have `app/browser_host.py` or the BrowserHost `.csproj` / `Form1.cs` files at the expected paths. The local working copy and GitHub version of `app/main.py` have not been compared in this checkpoint. Do not assume the source code is synchronized just because the progress documentation is now current. Before the next code change, inspect the local Git status/diff and then add the exact tested BrowserHost and controller source files to the repository without overwriting unrelated work or including local browser profile data.
+
 ## Safety and privacy constraints retained
 
 - Browser remains visible and manually controlled.
