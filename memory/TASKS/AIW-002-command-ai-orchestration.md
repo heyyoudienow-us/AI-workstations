@@ -1,60 +1,60 @@
 # AIW-002 — Command AI Multi-Agent Orchestration
 
-**Status:** ready  
+**Status:** design specified; implementation not started  
 **Owner:** unassigned  
 **Created:** 2026-12-06  
 **Updated:** 2026-12-06  
 **Priority:** high
 
 ## Goal
-
-Build the local Command AI manager that can divide jobs into tasks and assign work to other AI agents, selecting team size and execution pattern based on job complexity and available capacity.
+Build the local Command AI manager that divides jobs into tasks and assigns work to other AI agents, selecting team size and execution pattern based on job complexity and available capacity.
 
 ## Acceptance criteria
-
-- [ ] Command AI can decompose a parent job into tasks with explicit acceptance criteria.
-- [ ] Task dependencies are represented as a directed acyclic graph.
-- [ ] Independent tasks can run in parallel; dependent tasks wait for prerequisites.
-- [ ] Supports manager, worker/builder, verifier/reviewer, and fixer/corrector roles.
-- [ ] Manager assigns tasks by capability, availability, quota, context limits, cost, permissions, deadline, and resource needs.
-- [ ] Team size adapts from one agent to multiple/all eligible agents where useful.
-- [ ] Concurrency, retry count, time, and cost are bounded and user-configurable.
-- [ ] Each agent has explicit task/file ownership; conflicts are detected and safely reconciled.
-- [ ] Worker completion triggers independent verification for tasks requiring review.
-- [ ] Failed verification creates a bounded correction task and then re-verification.
-- [ ] Completion and verification statuses are separate and evidence-backed.
-- [ ] Agent failures, quota exhaustion, timeouts, and unavailability trigger safe re-planning or user escalation.
-- [ ] All assignments, results, findings, corrections, and handoffs are written to shared memory.
-- [ ] Pause/Resume/Stop and deny-by-default permissions apply to delegated tasks and external calls.
+- [ ] Decompose a parent job into tasks with explicit acceptance criteria.
+- [ ] Represent dependencies as a directed acyclic graph; reject cycles.
+- [ ] Run independent tasks in parallel and wait for prerequisites on dependent tasks.
+- [ ] Support manager, worker/builder, verifier/reviewer, and fixer/corrector roles.
+- [ ] Assign by capability, availability, quota, context/transfer limits, cost, permissions, deadline, and resource needs.
+- [ ] Adapt team size from one agent to multiple/all eligible agents where useful.
+- [ ] Bound concurrency, retries, time, and cost.
+- [ ] Enforce task/file ownership and safely reconcile conflicts.
+- [ ] Independently verify required worker outputs; create bounded correction tasks after failed reviews and re-verify.
+- [ ] Keep completion and verification statuses separate and evidence-backed.
+- [ ] Re-plan or escalate on failures, quota exhaustion, timeouts, or agent unavailability.
+- [ ] Log assignments, results, findings, corrections, and handoffs in shared memory.
+- [ ] Enforce Pause/Resume/Stop and deny-by-default permissions across delegated tasks and external calls.
 
 ## Execution patterns
-
 1. Single agent for small/simple work.
 2. Worker plus verifier for normal work.
 3. Parallel independent subtasks for large work.
 4. Dependency pipeline for build -> review -> correction -> re-review.
-5. Cooperative multi-agent work with explicit interfaces and non-overlapping ownership.
+5. Cooperative work with explicit interfaces and non-overlapping ownership.
 6. All-eligible-agent mode only when there is enough independent work and capacity.
 
-## Constraints
+## Schema and rules created
+- schemas/job.schema.json — parent job, team policy, approval gates, execution limits.
+- schemas/task.schema.json — task scope, role, dependencies, ownership, lease, evidence, and status.
+- schemas/agent.schema.json — agent registry, capabilities, permissions, health, and provider limits.
+- schemas/verification.schema.json — independent review, per-criterion results, findings, and re-review linkage.
+- schemas/event.schema.json — auditable job/task/permission/verification lifecycle events.
+- docs/ORCHESTRATION-RULES.md — DAG scheduling, team sizing, eligibility, verification loop, failure handling, safety gates, and provider-neutral adapter contract.
 
+## Constraints
 - Manual-start-only application; no auto-start, scheduled task, unattended service, or silent background launch.
-- The Command AI is the manager and permission enforcement point, not an unrestricted autonomous authority.
+- Command AI is manager/dispatcher, not an unrestricted authority.
 - Public GitHub memory contains no secrets or sensitive personal data.
 - Never blindly overwrite shared state or working files.
-- Keep audit evidence and distinguish attempted/tested/verified.
+- Distinguish attempted, tested, completed, and verified.
 
 ## Dependencies
-
 - Application language/framework selection.
 - Lifecycle and permission model.
-- Shared-memory schemas and GitHub adapter.
+- Persistent state and GitHub shared-memory adapter.
 - Agent/provider registry and capability/limit metadata.
 
 ## Current result
-
-The orchestration architecture and role definitions are documented. No dispatcher, scheduler, or multi-agent execution engine exists yet.
+The orchestration design and initial JSON Schema contracts are committed. They are documentation/data contracts only: no schema validator, dispatcher, DAG scheduler, provider adapter, or multi-agent execution engine exists yet.
 
 ## Next action
-
-Define versioned job/task/agent/verification schemas and the provider-neutral agent adapter contract, then implement the scheduler after the permission and persistence foundations.
+Choose the desktop application language/framework, then implement lifecycle/permission enforcement and persistent task storage before enabling external agent dispatch.
