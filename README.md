@@ -69,7 +69,7 @@ Stages are planned, not claimed as completed. Do not skip safety and persistence
 
 ## Current status
 
-Project requirements, architecture, and shared-agent-memory design are documented in this repository. **A working AI Workstation application and automated shared-memory system have not yet been built.** No new agent access has been granted. No local PC settings, startup entries, scheduled tasks, services, or installed software were changed by this documentation work.
+Requirements and architecture are documented, and the first desktop-shell source code is now committed. **The application has not yet been run or independently tested on the user's Windows PC.** AI providers, agent execution, GitHub synchronization from inside the app, and hardware control are not connected. No new agent access has been granted. No local PC settings, startup entries, scheduled tasks, services, or installed software were changed.
 
 ## Documentation
 
@@ -96,3 +96,10 @@ Its intended capability areas are:
 This is a long-term vision, not a claim that these capabilities already exist. Implementation must proceed in safe, testable stages. The application remains manually launched, permission-controlled, transparent, and revocable. It must not gain silent access to member devices or run unattended in the background.
 
 The platform is intended to be founder-led in project stewardship while preserving participating members' control over their own computers, data, devices, and contributions. Community governance and technical mechanisms will be designed as the network matures.
+
+
+## First runnable desktop foundation (Stage 1)
+
+The initial Python/Tkinter application source is in `app/`. It provides a manually launched dashboard, visible Start/Pause/Resume/Stop state, task entry, and local SQLite persistence. Run `run.bat` on Windows or use `python -m app.main` from the repository root. Python 3 with Tk support is required; no third-party Python packages are needed.
+
+This is a desktop-shell prototype only. Tasks are recorded but not executed. No AI agents, provider APIs, GitHub app sync, drive access, shell execution, network operations, or hardware controls are enabled. Closing the app records Stopped so reopening never resumes work automatically. See [Stage 1 scope and acceptance criteria](docs/STAGE-1-DESKTOP-FOUNDATION.md).
