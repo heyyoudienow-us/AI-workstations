@@ -65,6 +65,10 @@ Use the smallest effective team. Dependencies gate downstream dispatch. Concurre
 
 Full tested configuration, research links, and remaining issue are in [BrowserHost Windows test log](../docs/BROWSERHOST-WINDOWS-TEST-LOG.md).
 
+## Repository synchronization boundary
+
+The current GitHub checkpoint contains the progress documentation and research, not yet the exact local BrowserHost source project or Python browser controller. The remote repository currently has `app/main.py`, but `app/browser_host.py` and the BrowserHost `.csproj` / `Form1.cs` files were not found at the expected paths. The local and remote versions of `app/main.py` have not been diffed. Before further code edits, inspect the local repository status/diff and safely synchronize the exact tested source files. Do not include the browser profile, cookies, credentials, or local-only user data.
+
 ## Remaining browser UI issue
 
 The ChatGPT left sidebar navigation/settings labels overlap. The sidebar should fill the available vertical space and have its own vertical scrollbar; width may also need adjustment. The conversation's own scrollbar works. No CSS/DOM patch has been applied. Next action is to inspect a fresh screenshot and live DOM/layout before making a targeted, reversible change.
