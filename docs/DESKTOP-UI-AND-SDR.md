@@ -256,3 +256,44 @@ Founder authority governs the shared platform and network membership. It does no
 
 "Do not limit their capabilities" means the platform should not arbitrarily cripple a member's own computer or prevent them from using their own AI agents and applications. It does not mean one member can access another member's private resources without consent. Full participation and strong per-owner permission boundaries are compatible.
 
+## Long-term public objective: community-powered backup internet
+
+The user confirms the long-term ambition is a public network that people around the world can join, providing an alternative/backup connectivity path alongside traditional internet providers.
+
+### Vision
+
+Create a community-powered, distributed communications and connectivity network in which willing participants can contribute:
+- Internet gateway bandwidth from connections they control (e.g. home broadband or Starlink).
+- Server hosting, compute, and storage capacity.
+- Wireless/radio links where lawful and technically appropriate.
+- Local services and peer-to-peer communication that continue during upstream outages.
+
+The platform should support a gradual path: private trusted network among friends, then regional pilots, then opt-in public participation. Do not claim this will automatically make internet access free or replace all ISPs. Contributions still incur bandwidth, equipment, electricity, hosting, maintenance, and regulatory costs. The network may reduce dependence on a single provider and improve resilience; pricing and sustainability require a separate model.
+
+### Network architecture goals
+
+- Multiple independently operated gateways with route selection and health checks.
+- No single founder computer or data center as a required always-on central point for basic peer operation.
+- Local offline services and store-and-forward messaging when public internet paths fail.
+- Secure, authenticated nodes and encrypted links.
+- Gateway owners explicitly opt in, define traffic/bandwidth limits, and can revoke access.
+- Public participants receive scoped access; joining never grants blanket access to a node's private LAN, files, or compute.
+- Abuse prevention, rate limiting, node reputation/health signals, incident reporting, and gateway isolation.
+- Clear distinction between overlay-network reachability and access to arbitrary public internet destinations.
+- AI-managed monitoring and diagnostics, with owner approval for high-impact configuration changes.
+
+### Rollout strategy
+
+1. Prototype a private network between the user's own devices.
+2. Add trusted friends as opt-in peers.
+3. Test redundant internet gateways and failover using participating connections.
+4. Test offline messaging and local services under simulated outages.
+5. Conduct a small regional pilot with lawful radio/wireless links where appropriate.
+6. Design public onboarding, abuse handling, governance, operating costs, and sustainability before broad release.
+
+### Open technical and policy questions
+
+Before implementation of public gateway routing, research carrier/ISP terms, Starlink terms, local telecommunications and radio rules, privacy/data protection, liability, acceptable use, abuse handling, and whether any commercial or community network obligations apply. Do not assume a subscriber connection can be resold or redistributed without restrictions; confirm terms and permissions for each gateway.
+
+The product remains a Windows-hosted application/platform, not a replacement operating system. It should be installable by ordinary users and run with explicit, owner-controlled permissions.
+
