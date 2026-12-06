@@ -26,6 +26,17 @@ The founder's platform-steward role includes:
 - Managing official release signing and staged rollouts, with rollback and recovery procedures.
 - Responding to reported abuse, vulnerabilities, compromised nodes, and network incidents.
 - Helping members diagnose problems when they have granted the necessary support access.
+- Directly changing configurable AI operating policies and limits through authenticated instructions to the Command AI, without requiring governed agents to approve or vote on the change.
+
+### Founder control of AI operating limits
+
+The founder/primary administrator must be able to instruct the Command AI to change configurable system and agent limits when the founder identifies a problem or wants different behavior. Examples include agent concurrency, task budgets and retry limits, roles and assignments, CPU/GPU ceilings, and access scopes on the founder's own devices.
+
+The Command AI should explain material effects, clarify ambiguous scope, apply the authorized change, log who requested it and what changed, and verify the result. AI agents may provide warnings and recommendations, but they do not have veto authority over a valid founder instruction. No agent may impersonate the founder, grant itself permissions, or erase the audit trail.
+
+This founder authority applies to platform policy and resources the founder owns or administers. It does not override another participant's local control: a member's device, private data, bandwidth, hardware, and contributed resources remain subject to that member's permissions. Members must explicitly delegate any support or elevated access, and may revoke it.
+
+The founder's ability to change configurable limits does not remove legal, physical, provider, or technical constraints. The platform must identify those constraints rather than pretending an override succeeded. The founder also retains a direct, reliable ability to pause or stop the AI system.
 
 The founder may administer platform membership and protect the shared network, including temporarily isolating a node when there is credible evidence of compromise or active harm. Such actions must be authenticated, logged, attributable, proportionate, and subject to a documented review/appeal process.
 
