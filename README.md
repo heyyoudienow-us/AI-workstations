@@ -2,7 +2,7 @@
 
 **Project:** A user-controlled AI manager/workstation that coordinates multiple AI providers and local agents from one application.
 
-This repository is the source of truth for the project's requirements, architecture, workstation profile, implementation plan, decisions, and build history.
+This repository is the source of truth for the project's requirements, architecture, shared agent memory, workstation profile, implementation plan, decisions, and build history.
 
 ## Non-negotiable operating rules
 
@@ -11,6 +11,7 @@ This repository is the source of truth for the project's requirements, architect
 - **Permissions off by default:** no drive, file, software, hardware, network, installation, or system-setting access without an explicit permission appropriate to that action.
 - **No silent consequential actions:** explain and obtain approval before destructive changes, external uploads, installs, or system modifications.
 - **Continuity:** preserve project context, task progress, drafts, artifacts, decisions, and verified checkpoints. Resume rather than repeat completed work.
+- **Shared agent memory:** GitHub is the durable shared project memory. Every authorized agent reads the current project/task state before work and writes concise structured progress, evidence, blockers, and next actions afterward. The Workstation coordinates agents and enforces permissions.
 - **Verified reporting:** distinguish planned, attempted, tested, and verified work. Never claim success without checking.
 - **Protect secrets:** never commit API keys, passwords, tokens, or private credentials.
 
@@ -33,73 +34,47 @@ Possible extra 2×8 GB memory modules are unconfirmed and must not be assumed fu
 
 One central application manages multiple AI systems—cloud providers and local models—so tasks can be assigned to the most suitable available agent. It tracks what each agent can do, what it costs or permits, its limits, and the progress of every task. It should use the local PC intelligently without taking control away from the user.
 
+## Shared agent memory
+
+GitHub serves as the common memory between agents, not merely as a place to store documentation. Agents must read the shared project state, assigned task, relevant decisions, and recent events before starting. They then record task claims, milestones, results, blockers, verification evidence, and the exact next action. Structured records and append-only events make handoffs short and reliable.
+
+The Workstation remains the coordinator and permission authority. Each agent requires separately authorized least-privilege repository access. Task leases, commit/branch checks, and conflict reconciliation prevent agents from overwriting one another. Because this repository is public, it must never contain secrets, private conversations, sensitive personal information, or private files.
+
+See [Shared Agent Memory Design](docs/SHARED-AGENT-MEMORY.md).
+
 ## Planned system architecture
 
-1. **Desktop application and lifecycle**
-   - Windows desktop interface, manually launched.
-   - Clear idle/running/paused/stopping/stopped states.
-   - Pause prevents new work and reaches a safe checkpoint; Resume is deliberate; Stop prevents further actions.
-   - No auto-start or background service.
-
-2. **Central orchestrator**
-   - Accepts a user task, breaks it into steps, selects eligible agents, routes work, handles dependencies, retries, and handoffs.
-   - Tracks task ownership, inputs, outputs, deadlines, status, and checkpoints.
-   - Requires user approval for actions outside granted permissions.
-
-3. **Provider and model registry**
-   - Provider adapters for cloud AI services and local models.
-   - Records model identity, capabilities, context/token limits, supported input/output modalities, tool support, availability, and known constraints.
-   - Treats provider limits as changeable data; refreshes or verifies them rather than assuming they are permanent.
-
-4. **Quota, file-transfer, and capacity manager**
-   - Tracks documented upload/download limits, accepted file types, maximum file sizes, per-request and per-project storage limits, transfer/rate limits, and published daily/monthly quotas.
-   - Performs preflight checks before sending or downloading a file.
-   - Estimates remaining capacity only when reliable information is available.
-   - If a provider cannot accept a task/file, selects another eligible agent or uses approved chunking/compression only if meaning and file integrity can be preserved.
-   - Verifies checksums or equivalent integrity evidence after transfers.
-
-5. **Permission and safety manager**
-   - Deny-by-default permissions scoped by resource, action, and duration where practical.
-   - Separate permissions for drives/files, software execution, CPU, GPU, memory, network, and system changes.
-   - Shows what is being accessed and why; supports revocation.
-   - Sensitive or destructive operations require a clear confirmation step.
-
-6. **Local resource manager**
-   - Monitors CPU, GPU, RAM, storage, temperature/load where available, and network use.
-   - Schedules local work within user-approved limits.
-   - Does not assume permission to read/write drives or control devices simply because they are detected.
-
-7. **State, memory, and checkpoint store**
-   - Persists user-approved project context, task state, decisions, drafts, artifacts, and recovery checkpoints.
-   - Records enough information to resume after application closure or a failed provider call.
-   - Separates secrets from ordinary project data.
-
-8. **Audit and progress log**
-   - Records task events, approvals, provider/model used, transfers, retries, results, errors, and verification.
-   - Never writes credentials or secrets to logs.
-   - Makes the current state and recent actions visible to the user.
+1. **Desktop application and lifecycle** — manually launched Windows desktop interface with clear idle/running/paused/stopping/stopped states.
+2. **Central orchestrator** — decomposes tasks, selects agents, routes work, handles dependencies, retries, and handoffs.
+3. **Shared memory adapter** — reads/writes GitHub project, task, decision, event, and artifact records with sync and conflict handling.
+4. **Provider and model registry** — records model identity, capabilities, context/token limits, supported modalities, tools, availability, and known constraints.
+5. **Quota, file-transfer, and capacity manager** — validates provider limits and transfer integrity before data movement.
+6. **Permission and safety manager** — deny-by-default, scoped, visible, and revocable access controls.
+7. **Local resource manager** — monitors and schedules local work only within user-approved limits.
+8. **State, checkpoint, and audit store** — persists progress and records verifiable actions without secrets.
 
 ## Build sequence
 
 - **Stage 0 — Requirements and safety:** document requirements, hardware baseline, permission model, and lifecycle rules.
 - **Stage 1 — Application foundation:** create a manually launched desktop shell, configuration, visible lifecycle states, and safe shutdown.
 - **Stage 2 — Permission controls:** implement deny-by-default resource permissions and audit events before enabling powerful actions.
-- **Stage 3 — Persistence:** add project/task database, checkpoints, recovery, and progress display.
+- **Stage 3 — Persistence and shared memory:** add task database/checkpoints, GitHub memory schemas and adapter, agent read/write protocol, synchronization, and conflict handling.
 - **Stage 4 — Provider registry:** add provider adapter interface and model capability/limit records.
 - **Stage 5 — Orchestration:** add task queue, routing, dependencies, retries, and handoffs.
 - **Stage 6 — Transfer preflight:** implement file validation, quota/capacity checks, fallback strategy, and integrity verification.
 - **Stage 7 — Local resource scheduling:** add user-approved CPU/GPU/RAM/storage/network controls and monitoring.
-- **Stage 8 — Testing and packaging:** test pause/resume/stop, crash recovery, permission denial/revocation, transfer edge cases, and confirm installer does not add auto-start behavior.
+- **Stage 8 — Testing and packaging:** test pause/resume/stop, crash recovery, permission denial/revocation, concurrent agent writes, transfer edge cases, and confirm installer does not add auto-start behavior.
 
 Stages are planned, not claimed as completed. Do not skip safety and persistence foundations to add autonomous execution early.
 
 ## Current status
 
-The repository is being used to preserve the project definition and build history. **A working AI Workstation application has not yet been committed here.** No local PC settings, startup entries, scheduled tasks, services, or installed software were changed by writing this documentation.
+Project requirements, architecture, and shared-agent-memory design are documented in this repository. **A working AI Workstation application and automated shared-memory system have not yet been built.** No new agent access has been granted. No local PC settings, startup entries, scheduled tasks, services, or installed software were changed by this documentation work.
 
 ## Documentation
 
 - [Project state](docs/PROJECT-STATE.md)
 - [Architecture and build plan](docs/ARCHITECTURE.md)
+- [Shared agent memory design](docs/SHARED-AGENT-MEMORY.md)
 - [Design decisions](docs/DECISIONS.md)
 - [Build progress log](docs/PROGRESS.md)
