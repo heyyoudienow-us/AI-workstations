@@ -1,0 +1,21 @@
+{
+"$schema":"https://json-schema.org/draft/2020-12/schema","title":"AI Workstation Task","type":"object","additionalProperties":false,
+"required":["schema_version","task_id","job_id","objective","role","status","acceptance_criteria","dependencies","created_at"],
+"properties":{
+"schema_version":{"const":"1.0"},"task_id":{"type":"string","pattern":"^TASK-[A-Z0-9-]+$"},"job_id":{"type":"string","pattern":"^JOB-[A-Z0-9-]+$"},
+"objective":{"type":"string","minLength":1},"instructions":{"type":"string"},"role":{"enum":["manager","worker","verifier","fixer"]},
+"status":{"enum":["proposed","ready","assigned","in_progress","blocked","completed","verified","failed","cancelled","paused"]},
+"assigned_agent_id":{"type":["string","null"]},"provider_id":{"type":["string","null"]},"model_id":{"type":["string","null"]},
+"dependencies":{"type":"array","items":{"type":"string","pattern":"^TASK-[A-Z0-9-]+$"},"uniqueItems":true},
+"acceptance_criteria":{"type":"array","items":{"type":"string","minLength":1},"minItems":1},
+"required_capabilities":{"type":"array","items":{"type":"string"},"uniqueItems":true},"permission_scopes":{"type":"array","items":{"type":"string"},"uniqueItems":true},
+"owned_paths":{"type":"array","items":{"type":"string"},"uniqueItems":true},"input_artifacts":{"type":"array","items":{"type":"string","format":"uri-reference"}},
+"output_artifacts":{"type":"array","items":{"type":"string","format":"uri-reference"}},
+"created_at":{"type":"string","format":"date-time"},"updated_at":{"type":"string","format":"date-time"},
+"started_at":{"type":["string","null"],"format":"date-time"},"completed_at":{"type":["string","null"],"format":"date-time"},
+"lease":{"type":["object","null"],"additionalProperties":false,"required":["lease_id","owner_agent_id","expires_at"],"properties":{"lease_id":{"type":"string"},"owner_agent_id":{"type":"string"},"expires_at":{"type":"string","format":"date-time"},"heartbeat_at":{"type":["string","null"],"format":"date-time"}}},
+"attempt":{"type":"integer","minimum":0,"default":0},"max_attempts":{"type":"integer","minimum":1,"default":1},
+"work_summary":{"type":"string"},"test_evidence":{"type":"array","items":{"type":"string"}},
+"verification_status":{"enum":["not_required","pending","passed","failed","waived_with_approval"]},
+"blockers":{"type":"array","items":{"type":"string"}},"next_action":{"type":"string"},"handoff_to_task_id":{"type":["string","null"]}
+}}
