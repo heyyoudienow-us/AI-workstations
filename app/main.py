@@ -138,7 +138,7 @@ class WorkstationApp:
             self._label(overview, line, 9, MUTED).pack(anchor="w", pady=3)
 
         activity = self._panel(left, "▤  RECENT ACTIVITY")
-        activity.pack(fill="both", expand=True)
+        activity.pack(fill="x", pady=(0, 9))
         self.activity_text = tk.Text(activity, height=12, bg=PANEL, fg=TEXT,
                                      insertbackground=TEXT, relief="flat",
                                      wrap="word", font=("Segoe UI", 9))
@@ -147,6 +147,24 @@ class WorkstationApp:
         self.activity_text.insert("end", "Session starts in Stopped state.\n")
         self.activity_text.insert("end", "No background tasks are running.\n")
         self.activity_text.configure(state="disabled")
+
+        tasks = self._panel(left, "▤  LOCAL TASK QUEUE")
+        tasks.pack(fill="both", expand=True)
+        task_add = tk.Frame(tasks, bg=PANEL)
+        task_add.pack(fill="x", pady=(0, 7))
+        self.task_entry = tk.Entry(task_add, bg="#102b49", fg=TEXT,
+                                   insertbackground=TEXT, relief="flat",
+                                   font=("Segoe UI", 9))
+        self.task_entry.pack(side="left", fill="x", expand=True, ipady=6)
+        self.task_entry.bind("<Return>", lambda _event: self._add_task())
+        self._button(task_add, "+", self._add_task).pack(side="right", padx=(5, 0))
+        self.task_tree = ttk.Treeview(tasks, columns=("status",), show="tree headings",
+                                      height=5)
+        self.task_tree.heading("#0", text="Task")
+        self.task_tree.heading("status", text="State")
+        self.task_tree.column("#0", width=145, stretch=True)
+        self.task_tree.column("status", width=65, anchor="center", stretch=False)
+        self.task_tree.pack(fill="both", expand=True)
 
         center = tk.Frame(page, bg=BG)
         center.grid(row=0, column=1, sticky="nsew", padx=4)
@@ -266,7 +284,7 @@ class WorkstationApp:
         if hasattr(self, "task_tree"):
             for task in self.store.list_tasks():
                 self.task_tree.insert("", "end", text=task["title"],
-                                      values=(task["status"], task["created_at"]))
+                                      values=(task["status"],))
 
     def _set_state(self, state: str) -> None:
         self.state = state
