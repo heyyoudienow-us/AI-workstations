@@ -76,3 +76,8 @@ Choose the application language/framework, then implement lifecycle and permissi
 - All unimplemented services are explicitly labeled not connected/not implemented. No live resource telemetry, provider calls, agent execution, network sharing, hardware control, or SDR access is claimed or enabled.
 - Preserved manual launch and safe startup in Stopped state; all powerful permissions remain denied by default.
 - **Status:** committed to main in two source commits. Automated tests and Windows runtime verification have not yet been run; user must replace the local app files with the updated repository version before testing.
+
+## 2026-12-06 — Dashboard startup hotfix
+- Fixed a Tkinter startup exception in `app/main.py`: the controls frame passed a tuple to the `pady` widget-constructor option, which accepts a single screen-distance value. The frame now uses `pady=0`, and the vertical spacing tuple is applied correctly through `.pack(pady=(0, 10))`.
+- This addresses the reported `TclError: bad screen distance "0 10"` on Windows/Python 3.12.
+- **Status:** hotfix committed to main. User should download a fresh ZIP after this commit. Full Windows runtime verification remains pending.
