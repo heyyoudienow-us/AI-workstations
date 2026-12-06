@@ -1,5 +1,15 @@
 # AI Workstation Build Log
 
+## 2026-12-06 — Command AI multi-agent delegation and quality loop specified
+
+- User requested that the local Command AI assign work to other AI agents to speed up processes.
+- Recorded adaptive team sizing: one agent for small jobs, worker plus verifier for normal jobs, parallel independent work for larger jobs, and all eligible agents only when safe partitioning and capacity justify it.
+- Defined Command AI as manager/dispatcher, with worker/builder, independent verifier/reviewer, and fixer/corrector roles.
+- Specified task dependency graphs, parallel dispatch, sequential dependencies, clear ownership boundaries, result aggregation, bounded concurrency/retries/time/cost, failure reassignment, and user controls.
+- Specified an evidence-based verification loop: worker output -> independent review -> correction task if needed -> re-verification. Completion and verification remain separate statuses.
+- Updated shared-memory, architecture, project-state, and design-decision documents.
+- **Implementation status:** specification only. No task scheduler, dispatcher, provider adapter, worker/verifier/fixer automation, or multi-agent execution has been built or enabled.
+
 ## 2026-12-06 — Shared agent memory architecture added
 
 - User clarified that AI agents need to read and write shared GitHub records so one agent can continue another agent's work without lengthy conversational explanations.
@@ -29,4 +39,4 @@
 
 ## Next session starting point
 
-Choose the initial application language/framework, then define the lifecycle state machine and permission model before writing the desktop shell. Keep the app manual-start only. Shared agent memory is now a core requirement and must be designed into the early persistence/orchestration stages.
+Choose the application language/framework, then define the lifecycle and permission schemas plus shared-memory/task schemas. Build the safe persistence and GitHub memory layer before enabling multi-agent dispatch. Keep manual launch only.
