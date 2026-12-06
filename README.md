@@ -69,7 +69,7 @@ Stages are planned, not claimed as completed. Do not skip safety and persistence
 
 ## Current status
 
-Requirements and architecture are documented, and the first desktop-shell source code is now committed. **The application has not yet been run or independently tested on the user's Windows PC.** AI providers, agent execution, GitHub synchronization from inside the app, and hardware control are not connected. No new agent access has been granted. No local PC settings, startup entries, scheduled tasks, services, or installed software were changed.
+Requirements and architecture are documented, and the desktop shell now includes an initial text-only OpenAI Responses API adapter with locally persisted chat history. The user has configured an API key in the Windows environment; a live request and Windows runtime test are still pending. Agent execution, GitHub synchronization from inside the app, and hardware control are not connected. No new agent access has been granted. No auto-start, scheduled task, service, or background launcher was added.
 
 ## Documentation
 
