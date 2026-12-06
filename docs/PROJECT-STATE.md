@@ -103,8 +103,9 @@ These are design boundaries, not existing code.
 - Shared-agent-memory and multi-agent orchestration designs are documented.
 - Initial operational shared-memory records and version 1.0 JSON Schema contracts exist.
 - No schema validator, GitHub adapter, automated agent read/write workflow, Command AI dispatcher, task scheduler, agent authentication/leases, or synchronization UI has been implemented yet.
-- No application source code or executable has been committed in this repository.
-- No subsystem is claimed to be implemented or tested.
+- Initial Stage 1 desktop-shell source code has been committed under app/ with a manual Windows launcher, local SQLite task/state persistence, and a persistence unit test.
+- The desktop source has not yet been run or tested on the user's Windows PC; no working executable is claimed.
+- AI providers, agent execution, GitHub synchronization inside the app, permission engine, and hardware control are not implemented.
 - Documentation changes do not install software or change Windows configuration.
 - No new agent access or permissions were granted by these documentation changes.
 
