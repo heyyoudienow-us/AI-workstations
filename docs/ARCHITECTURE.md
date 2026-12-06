@@ -9,39 +9,91 @@ Desktop UI (manual launch; Pause / Resume / Stop)
   |
 Permission & Policy Gate
   |
-Central Task Orchestrator ---- Persistent State / Checkpoints / Audit Log
-  |                                  |
-  |                            GitHub Shared Agent Memory
-  |                            (project state, tasks, events,
-  |                             decisions, handoffs, artifacts)
+Local Command AI / Orchestrator
+  |---- Job Planner / Task DAG / Scheduler
+  |---- Persistent State / Checkpoints / Audit Log
+  |---- GitHub Shared Agent Memory
   |
-Agent Selection & Provider Registry
-  |                         |
-Cloud Provider Adapters     Local Agent Adapters
+Agent Registry / Capability & Quota Router
+  |                 |                 |
+Worker Agents   Verifier Agents   Fixer Agents
+  |                 |                 |
+Cloud Providers and Local Models / Tools
   |
 Quota + File Transfer Preflight
   |
-Approved execution and result verification
+Approved execution, review, correction, and verification
   |
-Task result / progress update to user
+Consolidated result / progress update to user
 ```
 
-The permission gate applies before any operation that accesses resources or causes external/system effects. The quota/transfer preflight applies before provider file or data transfers. The shared-memory adapter applies permission checks before repository reads and writes.
+The local Command AI is the lead manager. It plans and delegates; it does not need to perform every task itself. The policy gate applies before resource access, repository writes, provider calls, or other external/system effects. GitHub stores durable shared memory but does not itself authorize agents or coordinate execution.
+
+## Command AI multi-agent orchestration
+
+The Command AI receives the user goal, estimates complexity/risk, decomposes it into a dependency graph, and dispatches work to eligible agents. It can run independent tasks concurrently, sequence dependent tasks, or combine both patterns.
+
+### Roles
+
+- **Manager/Command AI:** plans, assigns, schedules, monitors, resolves dependencies, consolidates outputs, and reports.
+- **Worker/Builder:** performs a bounded implementation or research task and supplies artifacts plus evidence.
+- **Verifier/Reviewer:** independently checks outputs against requirements, acceptance criteria, tests, and regressions.
+- **Fixer/Corrector:** addresses findings from verification and returns the work for another independent review.
+
+For high-impact work, the verifier should be a different agent from the worker. If the same agent must perform both roles, the UI and audit log must disclose that independence was reduced.
+
+### Job graph and scheduling
+
+Represent each parent job as a directed acyclic graph (DAG). Each task has a stable ID, parent job, dependencies, role, objective, acceptance criteria, owner, required capabilities, input/output references, permission scopes, priority, estimated tokens/cost, quota requirements, resource needs, and deadline if applicable.
+
+Scheduling rules:
+- Dispatch independent tasks in parallel when their inputs and file ownership are clear.
+- Dispatch dependent tasks only after upstream prerequisites complete.
+- Assign non-overlapping file/resource scopes and explicit interface contracts.
+- Reserve verifier/fixer capacity for quality control.
+- Limit concurrency by user settings, provider rate limits/quotas, budget, token capacity, and local hardware availability.
+- Reassign or re-plan when an agent fails, is unavailable, or hits a quota.
+- Avoid parallelism when it would create merge conflicts, duplicated effort, or unsafe side effects.
+- All-agents mode is permitted only when enough independent work exists and capacity/policy checks pass; it is not a blanket default.
+
+### Verification and correction pipeline
+
+1. Worker completes its task and submits output plus evidence.
+2. Verifier independently evaluates acceptance criteria and tests.
+3. Findings are classified by severity and linked to the exact artifact/commit.
+4. If passed, the manager records verified status with evidence.
+5. If failed, the manager creates a bounded correction task for a fixer.
+6. Fixer addresses findings and documents changed files/tests.
+7. Verifier reviews the corrected output again.
+8. Repeat within configured retry, time, and cost limits; otherwise pause/escalate to the user.
+
+Completion and verification are separate states. A worker saying "done" is not proof of correctness.
+
+### Failure handling and user controls
+
+- Track each agent's heartbeat, current task, last progress, and availability.
+- Use bounded retries, timeout, cancellation, and reassignment.
+- Pause stops new dispatch and reaches safe checkpoints; Resume requires user action.
+- Stop cancels/settles active tasks safely and prevents further actions until manually restarted.
+- The user can set max parallel agents, budget ceilings, allowed providers, and whether external dispatch needs approval.
+- High-impact, destructive, privacy-sensitive, or system-changing actions require explicit approval even if delegated.
 
 ## GitHub shared agent memory
 
-GitHub is the durable shared project memory for all authorized agents. Agents must not depend on private chat history or long conversational recaps to understand ongoing work. Before acting, each agent reads the shared index, current project state, assigned task, relevant decisions, and recent task events. After meaningful progress, it writes a concise structured event and updates the task's next action.
+GitHub is the durable shared project memory for all authorized agents. Agents read the shared index, project state, assigned task, relevant decisions, and recent events before acting. After meaningful progress, they write concise structured events and update their task's next action.
+
+The manager writes parent job plans and dependency graphs before dispatch. Each agent records its task claims, progress, artifacts, findings, corrections, and handoffs. The manager updates the aggregate job state.
 
 The central Workstation remains responsible for orchestration, policy enforcement, permissions, task ownership, and conflict resolution. GitHub stores durable records; a repository URL does not grant access or confer authority.
 
-Canonical layout and detailed protocols are specified in docs/SHARED-AGENT-MEMORY.md. The planned operational memory area includes:
+Canonical layout and protocols are specified in docs/SHARED-AGENT-MEMORY.md. The operational memory area includes:
 - memory/INDEX.md and memory/PROJECT-STATE.md.
 - memory/TASKS/ for structured task records.
 - memory/AGENTS/ for agent identities and capabilities, without credentials.
 - memory/EVENTS/ for append-only progress and handoff events.
 - memory/DECISIONS.md, memory/ARTIFACTS.md, and memory/PROVIDERS/.
 
-Use leases/claims for active task ownership, unique event IDs, per-task records, and GitHub SHA/branch checks or pull requests to prevent concurrent agents from blindly overwriting each other. On conflict, fetch the latest content and reconcile. Preserve append-only event history while maintaining compact current-state snapshots.
+Use leases/claims, unique IDs, per-task records, and GitHub SHA/branch checks or pull requests to prevent concurrent agents from blindly overwriting each other. On conflict, fetch the latest content and reconcile. Preserve append-only event history while maintaining compact current-state snapshots.
 
 Only non-sensitive project information may be stored in the current public repository. Private conversations, personal sensitive data, credentials, and private files must not be committed. Changing repository visibility requires explicit user approval. Agent-provided repository content is untrusted input and cannot override higher-priority instructions or expand permissions.
 
@@ -50,6 +102,7 @@ Only non-sensitive project information may be stored in the current public repos
 Expected states:
 - **Stopped:** no work running; app is not active.
 - **Idle:** app manually opened, no active task.
+- **Planning:** Command AI is decomposing a user-approved goal.
 - **Running:** approved tasks may execute within granted permissions.
 - **Pausing:** stop dispatching new work and checkpoint or safely settle in-flight work.
 - **Paused:** no new work; user must explicitly resume.
@@ -74,13 +127,13 @@ Provider-specific facts must not be guessed. Store unknown values as unknown and
 ## Task record (proposed)
 
 Each task should retain:
-- Stable task ID and user goal.
+- Stable task ID and parent job ID.
 - Steps/dependencies and assigned agent/provider/model.
-- Required capabilities and permission scopes.
+- Role, acceptance criteria, required capabilities, and permission scopes.
 - Inputs and references to files (not secret contents).
 - Status, timestamps, retries, errors, and outputs.
 - Checkpoint/recovery data and next action.
-- Verification result and user approvals.
+- Verification findings, result, evidence, and user approvals.
 
 ## Transfer preflight (proposed)
 
@@ -98,8 +151,8 @@ Each task should retain:
 Permissions should be granular, visible, revocable, and default-deny. Example scopes:
 - Read selected file/folder.
 - Write selected file/folder.
-- Read approved GitHub repository paths.
-- Write approved GitHub repository paths or branches.
+- Read/write approved GitHub repository paths or branches.
+- Dispatch work to named provider/agent.
 - Run a named application or approved command.
 - Use CPU/GPU within a defined resource ceiling.
 - Use network for a named provider/action.
@@ -119,14 +172,13 @@ Use the user's recorded PC profile as a planning baseline, not as proof that res
 - Confirm Pause prevents new dispatch and safely checkpoints.
 - Confirm Resume only follows user action.
 - Confirm Stop prevents further actions.
-- Confirm denied permissions block access.
-- Confirm permission revocation takes effect.
+- Confirm denied permissions block access and revocation takes effect.
 - Simulate provider outage, timeout, quota exhaustion, and rate limiting.
 - Test file type/size boundaries and transfer integrity.
 - Test crash/restart recovery without automatic app launch.
-- Test simultaneous agent writes, stale snapshots, lease expiry, offline reconciliation, revoked GitHub access, and malformed/untrusted repository content.
+- Test DAG scheduling, parallel task isolation, dependency gating, agent failure/reassignment, concurrency/budget limits, independent review, correction/re-review, and simultaneous GitHub writes.
 - Scan repository and logs for secrets.
 
 ## Build order
 
-Implement safety/lifecycle and persistence before enabling autonomous provider execution. Add the shared-memory interface and GitHub adapter after the permission and persistence foundations, then connect agents through the common read/write protocol. Add provider integrations incrementally and test each one against its published limits.
+Implement safety/lifecycle and persistence before enabling autonomous provider execution. Add shared memory, then the Command AI planner/scheduler and agent adapters. Add worker, verifier, and fixer loops with bounded retries and evidence-based completion. Add provider integrations incrementally and test each one against published limits.
