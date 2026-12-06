@@ -32,3 +32,12 @@ Inspect before modifying. Preserve working configurations and drafts. Destructiv
 
 ## D-011 — GitHub is shared memory for authorized agents
 GitHub is the durable shared project memory. Every connected agent must read the current project state and relevant task/decision records before working, then write concise structured progress, evidence, blockers, and next actions. The Workstation remains the orchestrator and permission authority. Each agent requires separately authorized least-privilege access. Use task ownership leases, append-only events, and conflict-safe writes. Public repository data must not contain secrets or sensitive personal information. This is an architectural requirement; the adapter and automated workflow are not implemented yet.
+
+## D-012 — Local Command AI delegates multi-agent work
+The local Command AI is the lead planner and dispatcher. It decomposes jobs into dependency-linked tasks and assigns eligible agents according to capability, availability, context/quota, cost, deadline, permissions, and local resource constraints. It can run independent tasks in parallel or sequence dependent tasks. All-agents mode is used only when useful work can be safely partitioned; concurrency is bounded and user-configurable.
+
+## D-013 — Separate worker, verifier, and fixer roles
+Workers produce deliverables and evidence; verifiers independently check acceptance criteria; fixers address review findings; corrected work returns for re-verification. Completion and verification are separate statuses. For important work, verification should be performed by a different agent; any reduced independence must be disclosed.
+
+## D-014 — Evidence-based scheduling and bounded retries
+The manager tracks task ownership, dependencies, agent health, progress, quotas, and failures. Retries, time, cost, and parallelism are bounded. If work cannot be safely partitioned or verified, the manager uses fewer agents or escalates to the user.
