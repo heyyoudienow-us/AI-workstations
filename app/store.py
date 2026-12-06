@@ -43,6 +43,12 @@ class Store:
                 value TEXT NOT NULL
             )""")
             db.execute("INSERT OR IGNORE INTO settings(key, value) VALUES('session_state', 'Stopped')")
+            db.execute("""CREATE TABLE IF NOT EXISTS chat_messages (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                role TEXT NOT NULL CHECK(role IN ('user', 'assistant')),
+                content TEXT NOT NULL,
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+            )""")
 
     def add_task(self, title: str) -> int:
         with self._connect() as db:
@@ -63,3 +69,22 @@ class Store:
         with self._connect() as db:
             db.execute("INSERT INTO settings(key, value) VALUES('session_state', ?) "
                        "ON CONFLICT(key) DO UPDATE SET value=excluded.value", (state,))
+
+
+    def add_chat_message(self, role: str, content: str) -> int:
+        if role not in ("user", "assistant"):
+            raise ValueError("Chat role must be user or assistant")
+        with self._connect() as db:
+            cursor = db.execute(
+                "INSERT INTO chat_messages(role, content) VALUES(?, ?)",
+                (role, content),
+            )
+            return int(cursor.lastrowid)
+
+    def list_chat_messages(self, limit: int = 100) -> list[dict[str, Any]]:
+        with self._connect() as db:
+            rows = db.execute(
+                "SELECT role, content, created_at FROM chat_messages "
+                "ORDER BY id DESC LIMIT ?", (limit,)
+            ).fetchall()
+            return [dict(row) for row in reversed(rows)]
