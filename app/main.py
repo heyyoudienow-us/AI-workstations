@@ -1,6 +1,6 @@
 """Dark, manually launched AI Workstation dashboard.
 
-The UI includes an optional text-only OpenAI chat connection. Agent execution,
+The UI uses a local-only Ollama chat connection. Agent execution,
 network, hardware, and SDR operations are not connected. Powerful permissions remain disabled.
 """
 from __future__ import annotations
@@ -9,7 +9,7 @@ import threading
 import tkinter as tk
 from tkinter import messagebox, ttk
 
-from app.command_ai import DEFAULT_MODEL, CommandAIError, ask_command_ai
+from app.local_ai import DEFAULT_LOCAL_MODEL, LocalAIError, ask_local_command_ai
 from app.store import Store
 
 
@@ -117,7 +117,7 @@ class WorkstationApp:
         footer = tk.Frame(self.root, bg="#03101e", padx=16, pady=8)
         footer.pack(fill="x", side="bottom")
         self.footer_label = self._label(
-            footer, "●  AI WORKSTATION  |  Text AI available when API key is configured; no agents connected",
+            footer, "●  AI WORKSTATION  |  Local AI only — no cloud fallback; no agents connected",
             9, GREEN, True, bg="#03101e")
         self.footer_label.pack(side="left")
         self._label(footer, "Permissions: DENY BY DEFAULT", 9, MUTED,
@@ -181,9 +181,10 @@ class WorkstationApp:
 
         chat = self._panel(center, "▣  COMMAND AI CHAT")
         chat.pack(fill="both", expand=True)
-        import os
-        api_ready = bool(os.environ.get("OPENAI_API_KEY"))
-        self.chat_status = self._label(chat, "OPENAI COMMAND AI — READY" if api_ready else "API KEY NOT DETECTED — RESTART AFTER CONFIGURING", 8, GREEN if api_ready else YELLOW, True)
+        self.chat_status = self._label(
+            chat, "LOCAL AI — OLLAMA / " + DEFAULT_LOCAL_MODEL + " (OFFLINE MODE)",
+            8, GREEN, True
+        )
         self.chat_status.pack(anchor="w")
         self.chat_history = tk.Text(chat, bg="#07182b", fg=TEXT,
                                     insertbackground=TEXT, relief="flat",
@@ -332,16 +333,16 @@ class WorkstationApp:
         self._append_chat_text("YOU\n" + message + "\n\nCOMMAND AI\nThinking...\n\n")
         self.chat_busy = True
         self.send_button.configure(state="disabled")
-        self.chat_status.configure(text="CONNECTING TO OPENAI — " + DEFAULT_MODEL, fg=CYAN)
+        self.chat_status.configure(text="CONNECTING TO LOCAL OLLAMA — " + DEFAULT_LOCAL_MODEL, fg=CYAN)
         threading.Thread(target=self._request_chat_reply, daemon=True).start()
 
     def _request_chat_reply(self) -> None:
         try:
             history = self.store.list_chat_messages(limit=30)
-            reply = ask_command_ai(history)
+            reply = ask_local_command_ai(history)
             self.store.add_chat_message("assistant", reply)
             self.root.after(0, self._chat_reply_ready, reply, None)
-        except CommandAIError as exc:
+        except LocalAIError as exc:
             self.root.after(0, self._chat_reply_ready, None, str(exc))
         except Exception as exc:
             self.root.after(0, self._chat_reply_ready, None, "Unexpected error: " + str(exc))
@@ -350,10 +351,10 @@ class WorkstationApp:
         self.chat_busy = False
         self.send_button.configure(state="normal")
         if error:
-            self.chat_status.configure(text="AI REQUEST FAILED — CHECK API / CONNECTION", fg=YELLOW)
+            self.chat_status.configure(text="LOCAL AI NOT READY — NO CLOUD FALLBACK", fg=YELLOW)
             self._append_chat_text("COMMAND AI ERROR\n" + error + "\n\n")
         else:
-            self.chat_status.configure(text="OPENAI CONNECTED — " + DEFAULT_MODEL, fg=GREEN)
+            self.chat_status.configure(text="LOCAL MODEL READY — " + DEFAULT_LOCAL_MODEL, fg=GREEN)
             self._append_chat_text("COMMAND AI\n" + str(reply) + "\n\n")
     def _add_task(self) -> None:
         title = self.task_entry.get().strip()
