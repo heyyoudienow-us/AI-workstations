@@ -90,3 +90,11 @@ Choose the application language/framework, then implement lifecycle and permissi
 - User configured the API key locally in Windows and opened a fresh command shell. No key value was shared with ChatGPT or committed.
 - **Status:** integration source committed to `main`; no live API request or Windows runtime test has yet been completed. API use may incur separate platform charges. Model access, account billing, network connectivity, and API key validity still need to be confirmed by a test message.
 - **Next:** download the latest `main` ZIP, launch manually from the fresh shell, send a harmless test message, and fix any runtime/API errors based on the exact error text.
+## 2026-12-06 — Local-first/offline Command AI decision
+- User confirmed that Command AI should run offline on the user's own PC as its normal operating mode, with cloud AI used only when explicitly chosen.
+- Recorded the user's preference to use ChatGPT here as the cloud assistant. Clarified that ChatGPT Free message allowance is not an API credit balance and cannot be called directly by the desktop app; ChatGPT and API billing are separate.
+- Added `docs/LOCAL-FIRST-AI-ARCHITECTURE.md`: local inference as default, optional cloud boundary, no automatic fallback or silent data transfer, and manual runtime lifecycle requirements.
+- Ollama is the first local-runtime candidate because its Windows build supports NVIDIA RTX 30-series GPUs. The user's RTX 3060 12 GB and 31.9 GB RAM are the target baseline; model choice requires benchmarking.
+- Important safety constraint: do not use an installer/runtime configuration that silently auto-starts with Windows. Prefer a standalone/manual-start arrangement and verify the app can stop the runtime it launched.
+- **Status:** architecture decision committed; no runtime/model has been installed and no local provider code or Windows tests have been completed.
+- **Next:** inspect the existing app/provider interface, then implement a local provider and explicit manual runtime lifecycle without changing Windows startup settings. Ask before downloading/installing the runtime or a model.
