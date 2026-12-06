@@ -98,3 +98,12 @@ Choose the application language/framework, then implement lifecycle and permissi
 - Important safety constraint: do not use an installer/runtime configuration that silently auto-starts with Windows. Prefer a standalone/manual-start arrangement and verify the app can stop the runtime it launched.
 - **Status:** architecture decision committed; no runtime/model has been installed and no local provider code or Windows tests have been completed.
 - **Next:** inspect the existing app/provider interface, then implement a local provider and explicit manual runtime lifecycle without changing Windows startup settings. Ask before downloading/installing the runtime or a model.
+## 2026-12-06 — First local-only AI provider integrated
+- Added `app/local_ai.py`, a standard-library adapter for the Ollama loopback API at `127.0.0.1:11434`.
+- Changed the dashboard chat path to use the local provider only, with `qwen3:8b` as the initial model target and an 8K context / 1K output cap to limit memory pressure on the RTX 3060 12 GB system.
+- Removed the dashboard's dependency on `OPENAI_API_KEY`; the existing OpenAI adapter remains in the repository but is no longer called by the chat UI. There is no automatic cloud fallback.
+- Added unit tests for local chat request construction and missing-model guidance.
+- **Status:** source and tests committed. Tests have not yet been executed; no Ollama runtime/model has been installed, no model downloaded, and no Windows inference test has been performed.
+- **Privacy:** the adapter contacts only the local loopback API. Initial runtime/model acquisition requires internet, but inference can be local after setup.
+- **Manual-start constraint:** do not use the standard Ollama Windows installer without verifying/disabling its login auto-start behavior. Prefer the standalone Windows CLI distribution, launched deliberately by the user or by an explicitly controlled app process. No startup settings have been changed.
+- **Next:** add setup/health visibility and an explicit local-runtime launch/stop lifecycle, then guide the user through a user-approved standalone runtime and model download. Verify no Windows auto-start, offline inference, and clean stop.
