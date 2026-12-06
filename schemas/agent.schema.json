@@ -1,0 +1,18 @@
+{
+"$schema":"https://json-schema.org/draft/2020-12/schema","title":"AI Workstation Agent Registry Entry","type":"object","additionalProperties":false,
+"required":["schema_version","agent_id","display_name","agent_type","roles","capabilities","status","permission_scopes"],
+"properties":{
+"schema_version":{"const":"1.0"},"agent_id":{"type":"string","pattern":"^[a-zA-Z0-9._-]+$"},"display_name":{"type":"string","minLength":1},
+"agent_type":{"enum":["local","remote_provider","human_operator","manager"]},"provider_id":{"type":["string","null"]},"model_id":{"type":["string","null"]},
+"roles":{"type":"array","items":{"enum":["manager","worker","verifier","fixer"]},"uniqueItems":true},
+"capabilities":{"type":"array","items":{"type":"string"},"uniqueItems":true},
+"status":{"enum":["available","busy","paused","offline","degraded","quota_limited","disabled"]},
+"permission_scopes":{"type":"array","items":{"type":"string"},"uniqueItems":true},
+"limits":{"type":"object","additionalProperties":false,"properties":{
+"context_tokens":{"type":["integer","null"],"minimum":1},"max_input_tokens":{"type":["integer","null"],"minimum":1},"max_output_tokens":{"type":["integer","null"],"minimum":1},
+"max_upload_bytes":{"type":["integer","null"],"minimum":1},"max_download_bytes":{"type":["integer","null"],"minimum":1},
+"max_concurrent_tasks":{"type":["integer","null"],"minimum":1},"requests_per_minute":{"type":["number","null"],"minimum":0},
+"daily_quota":{"type":["number","null"],"minimum":0},"monthly_quota":{"type":["number","null"],"minimum":0}}},
+"limit_sources":{"type":"array","items":{"type":"object","required":["field","source_url","verified_at"],"properties":{"field":{"type":"string"},"source_url":{"type":"string","format":"uri"},"verified_at":{"type":"string","format":"date-time"}},"additionalProperties":false}},
+"last_health_check":{"type":["string","null"],"format":"date-time"},"notes":{"type":"string"}
+}}
