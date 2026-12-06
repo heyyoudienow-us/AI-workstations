@@ -1,3 +1,8 @@
+## 2026-12-06 — Startup recovery safety correction
+- Hardened app startup so every launch begins in Stopped state, even if the previous process was terminated unexpectedly while marked Running.
+- This prevents a stale saved state from looking like an active session or implying that work resumed after a crash.
+- Change committed in app/main.py; Windows runtime verification is still pending.
+
 ## 2026-12-06 — Stage 1 desktop foundation committed
 - Added a Python standard-library Tkinter desktop shell in `app/main.py`.
 - Added a local SQLite store in `app/store.py` for task records and lifecycle state; data is kept in the user's application-data directory, not in Git.
