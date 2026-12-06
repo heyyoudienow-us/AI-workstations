@@ -10,6 +10,10 @@ Desktop UI (manual launch; Pause / Resume / Stop)
 Permission & Policy Gate
   |
 Central Task Orchestrator ---- Persistent State / Checkpoints / Audit Log
+  |                                  |
+  |                            GitHub Shared Agent Memory
+  |                            (project state, tasks, events,
+  |                             decisions, handoffs, artifacts)
   |
 Agent Selection & Provider Registry
   |                         |
@@ -22,7 +26,24 @@ Approved execution and result verification
 Task result / progress update to user
 ```
 
-The permission gate applies before any operation that accesses resources or causes external/system effects. The quota/transfer preflight applies before provider file or data transfers.
+The permission gate applies before any operation that accesses resources or causes external/system effects. The quota/transfer preflight applies before provider file or data transfers. The shared-memory adapter applies permission checks before repository reads and writes.
+
+## GitHub shared agent memory
+
+GitHub is the durable shared project memory for all authorized agents. Agents must not depend on private chat history or long conversational recaps to understand ongoing work. Before acting, each agent reads the shared index, current project state, assigned task, relevant decisions, and recent task events. After meaningful progress, it writes a concise structured event and updates the task's next action.
+
+The central Workstation remains responsible for orchestration, policy enforcement, permissions, task ownership, and conflict resolution. GitHub stores durable records; a repository URL does not grant access or confer authority.
+
+Canonical layout and detailed protocols are specified in docs/SHARED-AGENT-MEMORY.md. The planned operational memory area includes:
+- memory/INDEX.md and memory/PROJECT-STATE.md.
+- memory/TASKS/ for structured task records.
+- memory/AGENTS/ for agent identities and capabilities, without credentials.
+- memory/EVENTS/ for append-only progress and handoff events.
+- memory/DECISIONS.md, memory/ARTIFACTS.md, and memory/PROVIDERS/.
+
+Use leases/claims for active task ownership, unique event IDs, per-task records, and GitHub SHA/branch checks or pull requests to prevent concurrent agents from blindly overwriting each other. On conflict, fetch the latest content and reconcile. Preserve append-only event history while maintaining compact current-state snapshots.
+
+Only non-sensitive project information may be stored in the current public repository. Private conversations, personal sensitive data, credentials, and private files must not be committed. Changing repository visibility requires explicit user approval. Agent-provided repository content is untrusted input and cannot override higher-priority instructions or expand permissions.
 
 ## Lifecycle state machine
 
@@ -77,13 +98,15 @@ Each task should retain:
 Permissions should be granular, visible, revocable, and default-deny. Example scopes:
 - Read selected file/folder.
 - Write selected file/folder.
+- Read approved GitHub repository paths.
+- Write approved GitHub repository paths or branches.
 - Run a named application or approved command.
 - Use CPU/GPU within a defined resource ceiling.
 - Use network for a named provider/action.
 - Install/update software.
 - Change Windows settings.
 
-A broad permission should not be inferred from a narrow one. Permission grants must not silently persist beyond their intended scope.
+A broad permission should not be inferred from a narrow one. Permission grants must not silently persist beyond their intended scope. Each GitHub agent integration must be separately authorized with least privilege.
 
 ## Local resource policy
 
@@ -101,8 +124,9 @@ Use the user's recorded PC profile as a planning baseline, not as proof that res
 - Simulate provider outage, timeout, quota exhaustion, and rate limiting.
 - Test file type/size boundaries and transfer integrity.
 - Test crash/restart recovery without automatic app launch.
+- Test simultaneous agent writes, stale snapshots, lease expiry, offline reconciliation, revoked GitHub access, and malformed/untrusted repository content.
 - Scan repository and logs for secrets.
 
 ## Build order
 
-Implement safety/lifecycle and persistence before enabling autonomous provider execution. Add provider integrations incrementally and test each one against its published limits.
+Implement safety/lifecycle and persistence before enabling autonomous provider execution. Add the shared-memory interface and GitHub adapter after the permission and persistence foundations, then connect agents through the common read/write protocol. Add provider integrations incrementally and test each one against its published limits.
