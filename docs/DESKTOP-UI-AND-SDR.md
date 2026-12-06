@@ -73,3 +73,42 @@ Do not assume all SDR devices support transmission, do not transmit automaticall
 ## Not yet implemented
 
 No desktop UI, preview window, tabs, SDR device adapter, SDR library, hardware connection, or radio functionality has been built or tested. This document records approved direction and proposed architecture only.
+
+## User-approved SDR expansion: transmit, receive, and AI control
+
+The user has clarified that the future SDR subsystem must support both receiving and transmitting, and that the AI should be able to work with and control the radio. This is an approved product direction, not a claim that any radio hardware is currently connected or supported.
+
+### AI-to-radio control model
+
+- The AI may inspect device capabilities, monitor receiver state, analyze permitted signal data, and prepare radio operations within the permissions granted by the user.
+- Radio control must go through a dedicated, auditable SDR service/API. Do not give an AI agent unrestricted direct access to the operating system or radio driver.
+- Separate permissions for device discovery, receive/tune, recording, signal processing, transmit preparation, and actual transmission.
+- Receive and transmit are distinct capabilities. Transmission remains disabled by default and requires an explicit user-enabled permission plus a visible confirmation policy.
+- Before transmitting, validate the selected device's capabilities and configured frequency, bandwidth, power, modulation, duty cycle, antenna/device constraints, jurisdictional rules, and required operator authorization. Block operations when required facts or permissions are unknown.
+- No autonomous frequency hopping, jamming, impersonation, interference, or transmission outside the user's authorized operating conditions.
+- Record operator approvals, AI requests, device settings, start/stop times, and outcomes in a local audit log. Do not put sensitive radio activity or private data in the public GitHub repository.
+
+### Radio-based networking research direction
+
+The user's idea is to explore using radio links to move network data and potentially create an internet-like system. Treat this as a research and prototyping objective, not a settled technical design.
+
+Investigate lawful, technically distinct architectures such as:
+- Local radio data links and point-to-point networking.
+- Store-and-forward messaging for intermittent connectivity.
+- Multi-hop mesh networking, where permitted by the chosen band, protocol, and regulations.
+- Gateway designs that bridge an authorized radio network to an existing internet connection.
+- Low-rate telemetry and messaging versus higher-throughput data services.
+
+Clearly distinguish a private/local radio network from access to the public internet: a radio network by itself does not create global internet connectivity; an internet gateway or other upstream connection is needed. Explain practical limits such as available spectrum, bandwidth, latency, range, interference, antenna placement, power, terrain, and regulatory restrictions before recommending hardware or protocols.
+
+Do not choose hardware, frequencies, protocols, or transmit power until the user's intended range, data rate, operating locations/jurisdictions, and lawful use case are clarified. No transmission tests without explicit approval and appropriate authorization.
+
+### Future implementation stages
+
+1. Add an SDR tab and mock-device interface to the desktop prototype; no hardware control yet.
+2. Define a device-neutral SDR capability and permission API.
+3. Research hardware/library compatibility (for example SoapySDR or GNU Radio) against the user's selected hardware.
+4. Implement receive-only device support and test it safely.
+5. Add transmit preparation, regulatory/configuration checks, explicit user approval, and audit logging.
+6. Prototype the user's radio-network concept in a controlled, lawful test environment before considering wider deployment.
+
