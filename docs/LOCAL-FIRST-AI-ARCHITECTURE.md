@@ -27,12 +27,11 @@
 - No local model or provider may execute commands, read arbitrary files, control hardware, grant permissions, or dispatch agents until those capabilities are separately implemented behind explicit, auditable permissions.
 
 ## Implementation sequence
-1. Inspect the existing app/provider interfaces and add a local provider adapter for the local runtime's localhost API.
-2. Add provider selection with Local as the default and Cloud API disabled by default.
-3. Add a manual runtime lifecycle controller that starts and stops only a child process owned by the app; do not add auto-start or a Windows service.
-4. Add setup/model-download guidance as an explicit user action; do not download large models without confirmation.
-5. Test offline inference, process shutdown, no-network behavior for local mode, chat persistence, and cloud-consent boundaries.
-6. Benchmark suitable quantized models on the user's RTX 3060 12 GB / 32 GB RAM before selecting a default.
+1. The first local provider adapter is implemented; next add provider selection/settings while keeping Local as the default and Cloud API disabled by default.
+2. Add a manual runtime lifecycle controller that starts and stops only a child process owned by the app; do not add auto-start or a Windows service.
+3. Add setup/model-download guidance as an explicit user action; do not download large models without confirmation.
+4. Test offline inference, process shutdown, no-network behavior for local mode, chat persistence, and cloud-consent boundaries.
+5. Benchmark suitable quantized models on the user's RTX 3060 12 GB / 32 GB RAM before selecting a default.
 
 ## Current status
 - Architecture decision recorded; implementation is not complete.
