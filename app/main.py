@@ -5,9 +5,11 @@ operations are connected. All powerful permissions remain disabled.
 """
 from __future__ import annotations
 
+import threading
 import tkinter as tk
 from tkinter import messagebox, ttk
 
+from app.command_ai import DEFAULT_MODEL, CommandAIError, ask_command_ai
 from app.store import Store
 
 
@@ -179,20 +181,17 @@ class WorkstationApp:
 
         chat = self._panel(center, "▣  COMMAND AI CHAT")
         chat.pack(fill="both", expand=True)
-        self._label(chat, "LOCAL INTERFACE — AI PROVIDER NOT CONNECTED",
-                    8, YELLOW, True).pack(anchor="w")
+        import os
+        api_ready = bool(os.environ.get("OPENAI_API_KEY"))
+        self.chat_status = self._label(chat, "OPENAI COMMAND AI — READY" if api_ready else "API KEY NOT DETECTED — RESTART AFTER CONFIGURING", 8, GREEN if api_ready else YELLOW, True)
+        self.chat_status.pack(anchor="w")
         self.chat_history = tk.Text(chat, bg="#07182b", fg=TEXT,
                                     insertbackground=TEXT, relief="flat",
                                     wrap="word", font=("Segoe UI", 10),
                                     padx=10, pady=10, height=12)
         self.chat_history.pack(fill="both", expand=True, pady=8)
-        self.chat_history.insert(
-            "end",
-            "COMMAND AI (LOCAL DEMO)\n"
-            "I'm the local Command AI interface. I can record tasks for the "
-            "workstation, but I'm not connected to an AI service yet.\n\n"
-            "No agents are connected and no commands are executed.\n")
         self.chat_history.configure(state="disabled")
+        self._load_chat_history()
         compose = tk.Frame(chat, bg=PANEL)
         compose.pack(fill="x")
         self.chat_entry = tk.Entry(compose, bg="#102b49", fg=TEXT,
@@ -200,7 +199,9 @@ class WorkstationApp:
                                    font=("Segoe UI", 10))
         self.chat_entry.pack(side="left", fill="x", expand=True, ipady=10, padx=(0, 8))
         self.chat_entry.bind("<Return>", lambda _event: self._send_chat())
-        self._button(compose, "SEND", self._send_chat).pack(side="right")
+        self.send_button = self._button(compose, "SEND", self._send_chat)
+        self.send_button.pack(side="right")
+        self.chat_busy = False
 
         right = tk.Frame(page, bg=BG)
         right.grid(row=0, column=2, sticky="nsew", padx=(8, 0))
@@ -305,22 +306,55 @@ class WorkstationApp:
     def _stop(self) -> None:
         self._set_state("Stopped")
 
-    def _send_chat(self) -> None:
-        text = self.chat_entry.get().strip()
-        if not text:
+    def _load_chat_history(self) -> None:
+        messages = self.store.list_chat_messages(limit=100)
+        if not messages:
+            self._append_chat_text("COMMAND AI\\nReady to help. Send a message to begin.\\n\\n")
             return
-        self.chat_entry.delete(0, "end")
+        for item in messages:
+            label = "YOU" if item["role"] == "user" else "COMMAND AI"
+            self._append_chat_text(label + "\\n" + item["content"] + "\\n\\n")
+
+    def _append_chat_text(self, content: str) -> None:
         self.chat_history.configure(state="normal")
-        self.chat_history.insert("end", f"\nYOU\n{text}\n\n")
-        self.chat_history.insert(
-            "end",
-            "COMMAND AI (LOCAL DEMO)\n"
-            "This interface is not connected to an AI provider, so I cannot "
-            "answer or execute that request yet. You can add it to the local "
-            "task list from the Work Station tab.\n")
+        self.chat_history.insert("end", content)
         self.chat_history.see("end")
         self.chat_history.configure(state="disabled")
 
+    def _send_chat(self) -> None:
+        if self.chat_busy:
+            return
+        message = self.chat_entry.get().strip()
+        if not message:
+            return
+        self.chat_entry.delete(0, "end")
+        self.store.add_chat_message("user", message)
+        self._append_chat_text("YOU\\n" + message + "\\n\\nCOMMAND AI\\nThinking...\\n\\n")
+        self.chat_busy = True
+        self.send_button.configure(state="disabled")
+        self.chat_status.configure(text="CONNECTING TO OPENAI — " + DEFAULT_MODEL, fg=CYAN)
+        threading.Thread(target=self._request_chat_reply, daemon=True).start()
+
+    def _request_chat_reply(self) -> None:
+        try:
+            history = self.store.list_chat_messages(limit=30)
+            reply = ask_command_ai(history)
+            self.store.add_chat_message("assistant", reply)
+            self.root.after(0, self._chat_reply_ready, reply, None)
+        except CommandAIError as exc:
+            self.root.after(0, self._chat_reply_ready, None, str(exc))
+        except Exception as exc:
+            self.root.after(0, self._chat_reply_ready, None, "Unexpected error: " + str(exc))
+
+    def _chat_reply_ready(self, reply: str | None, error: str | None) -> None:
+        self.chat_busy = False
+        self.send_button.configure(state="normal")
+        if error:
+            self.chat_status.configure(text="AI REQUEST FAILED — CHECK API / CONNECTION", fg=YELLOW)
+            self._append_chat_text("COMMAND AI ERROR\\n" + error + "\\n\\n")
+        else:
+            self.chat_status.configure(text="OPENAI CONNECTED — " + DEFAULT_MODEL, fg=GREEN)
+            self._append_chat_text("COMMAND AI\\n" + str(reply) + "\\n\\n")
     def _add_task(self) -> None:
         title = self.task_entry.get().strip()
         if not title:
