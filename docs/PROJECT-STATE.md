@@ -119,3 +119,30 @@ These are design boundaries, not existing code.
 8. Implement transfer preflight, quotas, fallback, and integrity verification.
 9. Add local resource controls, audit UI, and tests.
 10. Package and verify that installation/updates never create auto-start behavior.
+
+
+## Expanded project definition and long-term scope
+
+The agreed overall project definition is an **AI-powered, self-developing computing and communications ecosystem**. It is broader than a desktop assistant, coding agent, or AI provider router.
+
+Long-term capability domains:
+
+1. **Software creation and lifecycle:** create, read, edit, build, compile, test, package, install, deploy, maintain, and repair software in user-approved drives and workspaces. Installation, execution, deployment, destructive edits, and system changes require appropriate scoped permission and approval.
+2. **AI research and engineering teams:** coordinate specialist agents for research, design, implementation, independent verification, correction, and re-verification.
+3. **Local computer and hardware management:** inspect, monitor, diagnose, and operate explicitly authorized computer resources and connected hardware through audited interfaces.
+4. **Distributed computing and storage:** allow participating nodes to opt in to defined compute, storage, and service contributions with owner-set limits and revocation.
+5. **Communications systems:** develop and integrate future SDR transmit/receive, wireless, mesh, and store-and-forward capabilities, subject to hardware compatibility and legal authorization.
+6. **Community network infrastructure:** connect trusted peers first, then regional pilots and possible public participation, with multiple independent gateways and local services that can continue during upstream outages.
+7. **Resilient internet access:** provide routes to public internet destinations through available, independently operated upstream gateways. A mesh or radio link alone does not create public internet access; gateways, capacity, operating costs, and applicable provider/regulatory terms remain necessary.
+
+This scope describes the intended direction, not implemented functionality. The current repository contains requirements, architecture, schemas, and planning documentation; it does not yet contain a working application or network.
+
+### Platform principles
+
+- Windows-hosted initially so people can install it without replacing their operating system.
+- Manually started only; no automatic startup, scheduled tasks, unattended services, or silent background launch.
+- Deny-by-default, granular, visible, auditable, and revocable permissions for files, drives, software execution, hardware, network, compute, storage, and gateway sharing.
+- Members retain control of their own computers, data, and contributions; founder stewardship does not create hidden access to member devices.
+- AI may propose and prepare maintenance or self-improvement changes, but high-impact actions require appropriate owner approval, tests, and rollback capability.
+- Local communications and services should remain useful when upstream internet is unavailable.
+- Clearly distinguish planned, prototyped, implemented, tested, and verified capabilities.
