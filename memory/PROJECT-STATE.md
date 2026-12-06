@@ -51,3 +51,14 @@ Define and initialize shared memory and multi-agent orchestration contracts.
 5. Build Command AI planner, DAG scheduler, and bounded dispatcher.
 6. Add worker, verifier, and fixer adapters with re-verification.
 7. Connect agents incrementally and test safe parallel handoffs.
+
+## 2026-12-06 interface update
+- Existing Stage 1 Tkinter desktop foundation is committed under app/ with local SQLite task persistence and lifecycle controls; Windows runtime verification remains pending.
+- A separate local chat-focused UI prototype was generated as AI_Workstation_Desktop_Prototype.zip. It demonstrates the user's confirmed requirement for a main-dashboard Command AI chat panel and local chat history.
+- The chat prototype is not yet committed or integrated. It is a demo only: no provider, agents, task execution, hardware/network access, or SDR integration.
+- Preserve the existing Stage 1 app and integrate the chat panel into it without discarding its store/lifecycle implementation.
+
+## Next interface actions
+1. Integrate the main-page Command AI chat panel into the existing app/main.py and app/store.py architecture.
+2. Add tests for chat-history persistence and safe startup state.
+3. Verify the interface on the user's Windows PC before marking it runtime-tested.
