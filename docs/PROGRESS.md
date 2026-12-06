@@ -68,3 +68,11 @@ Choose the application language/framework, then implement lifecycle and permissi
 - Limitations: no AI provider is connected; chat replies are fixed local placeholders; no agents, task execution, device access, network access, or SDR integration are active. The prototype has not yet been run on the user's Windows PC.
 - Safety: manual launch only; starts Stopped; no startup entry, scheduled task, service, or background launcher; chat history remains local.
 - Next: reconcile the chat UI with the existing Stage 1 app/store.py and lifecycle implementation, add tests, then verify on Windows before calling it integrated.
+
+## 2026-12-06 — Dark Founder Control Center dashboard UI
+- Reworked `app/main.py` into a dark navy/cyan dashboard inspired by the approved Founder Control Center visual.
+- Added top-level navigation for Work Station, AI Agents, Network Core, Resource Sharing, Hardware Control, Security & Permissions, Settings, and About. Each navigation tab opens its own screen.
+- Added Command AI local-demo chat panel, visible lifecycle controls, system/agent/project/permission status panels, recent activity, and a persistent local task queue using the existing SQLite store.
+- All unimplemented services are explicitly labeled not connected/not implemented. No live resource telemetry, provider calls, agent execution, network sharing, hardware control, or SDR access is claimed or enabled.
+- Preserved manual launch and safe startup in Stopped state; all powerful permissions remain denied by default.
+- **Status:** committed to main in two source commits. Automated tests and Windows runtime verification have not yet been run; user must replace the local app files with the updated repository version before testing.
