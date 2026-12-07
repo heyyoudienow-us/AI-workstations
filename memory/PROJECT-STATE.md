@@ -18,3 +18,9 @@
 - User restarted the dashboard and confirmed the UI now reports the bridge connected / PING-PONG verified.
 - Verified scope: dashboard-to-BrowserHost named-pipe PING/PONG handshake, including startup retry. Not verified: WebView2 page messaging, ChatGPT message sending/capture, Command AI handoff, or AI-to-AI exchange.
 - The retry patch is currently local; application source files have not been synchronized to this GitHub repository. No private ChatGPT conversation URL, browser profile, cookies, or credentials are recorded here.
+## 2026-12-06 — Manual ChatGPT sign-in confirmed
+
+- User confirmed they successfully signed into ChatGPT in the visible BrowserHost window.
+- This confirms the embedded browser can display ChatGPT and accept a user-managed sign-in.
+- No credentials, cookies, tokens, browser-profile contents, or private conversation URL are recorded.
+- This does not verify automated message composition, sending, DOM/page capture, reply forwarding, or Command AI integration.
