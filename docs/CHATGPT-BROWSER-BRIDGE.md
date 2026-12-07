@@ -7,3 +7,11 @@
 - The BrowserHost executable manifest was inspected and uses `asInvoker`; the old process's elevated token came from its launch context, not an explicit administrator request in the executable manifest.
 - This milestone proves only local client ↔ BrowserHost named-pipe request/response. It does not yet prove page-to-host WebView2 messaging, ChatGPT sending/capture, or AI-to-AI exchange.
 - Preserve `CurrentUserOnly`; keep the Python app and BrowserHost at the same normal privilege level.
+
+## 2026-12-06 — Dashboard handshake retry verified
+
+- The dashboard's initial one-shot PING could occur before the BrowserHost pipe server was ready, because the server starts after WebView2 initialization.
+- A direct Python test confirmed the pipe protocol itself works: JSON-line PING returned {"ok":true,"type":"PONG","service":"BrowserHost"}.
+- The local dashboard code now retries PING every 250 ms for up to 10 seconds. The user confirmed the restarted dashboard displays the connected / PING-PONG verified status.
+- This verifies the dashboard-to-BrowserHost local transport handshake only. It does not establish WebView2 page messaging, ChatGPT message sending/capture, Command AI handoff, or AI-to-AI exchange.
+- The retry change is local and has not yet been synchronized as source code in this repository. Keep the browser visible and user-controlled, preserve CurrentUserOnly, and require user approval before any outgoing ChatGPT message.
