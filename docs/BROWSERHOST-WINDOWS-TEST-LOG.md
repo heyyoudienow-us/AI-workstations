@@ -49,3 +49,9 @@ Implement and test the WebView2 page-to-host message path separately, with stric
 - Not verified: WebView2 page-to-host messaging, ChatGPT message delivery, reply capture, Command AI integration, or autonomous AI exchange.
 - Keep the current-user-only pipe restriction and same-user privilege model. Do not add background polling or automatic message sending.
 - The Python source change remains local and has not been committed to this repository; this entry records the observed test result only.
+## 2026-12-06 — Manual ChatGPT sign-in confirmed
+
+- User confirmed they successfully signed into ChatGPT in the visible BrowserHost window.
+- This confirms the embedded browser can display ChatGPT and accept a user-managed sign-in.
+- No credentials, cookies, tokens, browser-profile contents, or private conversation URL are recorded.
+- This does not verify automated message composition, sending, DOM/page capture, reply forwarding, or Command AI integration.
