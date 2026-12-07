@@ -28,3 +28,24 @@
 ### Next step
 
 Implement and test the WebView2 page-to-host message path separately, with strict origin validation, explicit user-triggered send/capture actions, and untrusted-content handling. Do not introduce hidden browsing, background polling, automatic sending, credential/cookie extraction, or unrelated conversation scraping.
+
+## 2026-12-06 — Dashboard handshake retry test (verified)
+
+### Test sequence
+
+- BrowserHost process was confirmed running from the expected Release executable.
+- Windows named-pipe open test succeeded for the AIWorkstation.BrowserHost pipe.
+- Independent Python/ctypes protocol test sent 16 bytes containing a JSON PING line and received:
+  ```json
+  {"ok":true,"type":"PONG","service":"BrowserHost"}
+  ```
+- The dashboard's initial one-shot PING was identified as timing-sensitive: it ran after the top-level window was found, but before WebView2 initialization necessarily finished starting the pipe server.
+- Local Python dashboard code was changed to retry PING every 250 ms for up to 10 seconds. A backup was created before editing, and python -m py_compile completed without errors.
+- After restarting the dashboard, the user confirmed the UI displayed the connected / PING-PONG verified status.
+
+### Result and limits
+
+- Verified: the dashboard's Python process can complete the BrowserHost named-pipe PING/PONG handshake when startup timing is handled with retries.
+- Not verified: WebView2 page-to-host messaging, ChatGPT message delivery, reply capture, Command AI integration, or autonomous AI exchange.
+- Keep the current-user-only pipe restriction and same-user privilege model. Do not add background polling or automatic message sending.
+- The Python source change remains local and has not been committed to this repository; this entry records the observed test result only.
