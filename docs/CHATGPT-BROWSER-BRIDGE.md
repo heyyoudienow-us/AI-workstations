@@ -15,3 +15,9 @@
 - The local dashboard code now retries PING every 250 ms for up to 10 seconds. The user confirmed the restarted dashboard displays the connected / PING-PONG verified status.
 - This verifies the dashboard-to-BrowserHost local transport handshake only. It does not establish WebView2 page messaging, ChatGPT message sending/capture, Command AI handoff, or AI-to-AI exchange.
 - The retry change is local and has not yet been synchronized as source code in this repository. Keep the browser visible and user-controlled, preserve CurrentUserOnly, and require user approval before any outgoing ChatGPT message.
+## 2026-12-06 — Manual ChatGPT sign-in confirmed
+
+- User confirmed they successfully signed into ChatGPT in the visible BrowserHost window.
+- This confirms the embedded browser can display ChatGPT and accept a user-managed sign-in.
+- No credentials, cookies, tokens, browser-profile contents, or private conversation URL are recorded.
+- This does not verify automated message composition, sending, DOM/page capture, reply forwarding, or Command AI integration.
