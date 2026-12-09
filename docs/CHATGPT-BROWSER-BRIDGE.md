@@ -30,3 +30,13 @@
 - The browser was still on the older hard-coded conversation URL during this diagnostic. The first visible Recents link is a candidate target, not yet independently verified as the chronologically newest conversation.
 - No automatic navigation patch has been applied. The next implementation must validate a conversation URL, navigate only to an existing conversation, and fail safely without creating a new chat.
 - This diagnostic does not establish ChatGPT message delivery, reply capture, or AI-to-AI exchange.
+
+
+## 2026-12-09 — Startup navigation to an existing Recents conversation verified
+- Backed up `Form1.cs` before editing and verified the backup matched the source by SHA-256.
+- Changed BrowserHost startup to navigate to `https://chatgpt.com/`, then poll for visible conversation anchors for up to 15 seconds.
+- The helper validates the absolute URL host (`chatgpt.com`) and conversation path (`/c/...`) before navigating. It does not synthesize a conversation URL or create a new chat; if no valid link appears, it stays on ChatGPT home.
+- Successfully built `BrowserHost` for `win-x64`. Build succeeded with one MSB3277 WindowsBase reference-version conflict warning.
+- User launched the desktop app and confirmed that the embedded browser automatically opened an existing conversation from the Recents list.
+- **Qualification:** implementation selects the first visible matching conversation link. Chronological newest-first ordering has not been independently established.
+- **Scope boundary:** this verifies startup navigation only; it does not prove message delivery, reply capture, or AI-to-AI exchange.
