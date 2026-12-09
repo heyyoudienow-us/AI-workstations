@@ -21,3 +21,12 @@
 - This confirms the embedded browser can display ChatGPT and accept a user-managed sign-in.
 - No credentials, cookies, tokens, browser-profile contents, or private conversation URL are recorded.
 - This does not verify automated message composition, sending, DOM/page capture, reply forwarding, or Command AI integration.
+
+## 2026-12-08 — WebView2 Recents diagnostic verified
+
+- The Python launcher was corrected to use the `win-x64` BrowserHost output; the updated `app/browser_host.py` passed Python syntax compilation.
+- From the running embedded browser, `STATUS` returned `browserInitialized:true`, `pageLoaded:true`, and `domain:"chatgpt.com"`.
+- The read-only `DIAG_RECENTS` pipe command was recognized and inspected visible anchor links containing `/c/`. It returned two links; the first visible conversation was titled `GitHub Access Capabilities (11)`.
+- The browser was still on the older hard-coded conversation URL during this diagnostic. The first visible Recents link is a candidate target, not yet independently verified as the chronologically newest conversation.
+- No automatic navigation patch has been applied. The next implementation must validate a conversation URL, navigate only to an existing conversation, and fail safely without creating a new chat.
+- This diagnostic does not establish ChatGPT message delivery, reply capture, or AI-to-AI exchange.
