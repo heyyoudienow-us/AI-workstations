@@ -107,3 +107,13 @@ Choose the application language/framework, then implement lifecycle and permissi
 - **Privacy:** the adapter contacts only the local loopback API. Initial runtime/model acquisition requires internet, but inference can be local after setup.
 - **Manual-start constraint:** do not use the standard Ollama Windows installer without verifying/disabling its login auto-start behavior. Prefer the standalone Windows CLI distribution, launched deliberately by the user or by an explicitly controlled app process. No startup settings have been changed.
 - **Next:** add setup/health visibility and an explicit local-runtime launch/stop lifecycle, then guide the user through a user-approved standalone runtime and model download. Verify no Windows auto-start, offline inference, and clean stop.
+
+## 2026-12-08 — BrowserHost Recents discovery and launcher correction
+- Corrected the local Python BrowserHost launcher in `app/browser_host.py` to target the `win-x64\BrowserHost.exe` build output rather than the non-RID executable path. A pre-edit backup was created at `app/browser_host.py.pre-win-x64-launch-20261209`.
+- `python -m py_compile app/browser_host.py` completed with no errors.
+- Reopened AI Workstation and verified the BrowserHost named pipe: `STATUS` returned `browserInitialized:true`, `pageLoaded:true`, and domain `chatgpt.com`.
+- Verified the read-only `DIAG_RECENTS` command is recognized and returned two visible ChatGPT conversation links. The first visible link was titled `GitHub Access Capabilities (11)` with a relative `/c/...` URL; the second was the older hard-coded conversation link.
+- Inspected `Form1.cs`: startup still hard-codes the older conversation URL at the initial navigation call. No dynamic Recents navigation change has been made yet.
+- AI Workstation and BrowserHost were closed and process inspection returned no matching processes before the planned source edit.
+- **Next:** back up `Form1.cs`, implement guarded selection/navigation to the newest valid existing Recents conversation (never create a new chat), build the win-x64 target, then test the behavior in the signed-in WebView2 profile. If Recents cannot be read or no valid link is found, remain on the current ChatGPT page.
+- **Verification boundary:** these checks verify the local pipe, page load, and read-only Recents DOM inspection. They do not prove ChatGPT message delivery, reply capture, or AI-to-AI exchange.
