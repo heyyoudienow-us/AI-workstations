@@ -117,3 +117,14 @@ Choose the application language/framework, then implement lifecycle and permissi
 - AI Workstation and BrowserHost were closed and process inspection returned no matching processes before the planned source edit.
 - **Next:** back up `Form1.cs`, implement guarded selection/navigation to the newest valid existing Recents conversation (never create a new chat), build the win-x64 target, then test the behavior in the signed-in WebView2 profile. If Recents cannot be read or no valid link is found, remain on the current ChatGPT page.
 - **Verification boundary:** these checks verify the local pipe, page load, and read-only Recents DOM inspection. They do not prove ChatGPT message delivery, reply capture, or AI-to-AI exchange.
+
+
+## 2026-12-09 — BrowserHost opens an existing ChatGPT Recents conversation
+- Created and SHA-256-verified a pre-edit backup of BrowserHost `Form1.cs`: `Form1.cs.pre-dynamic-recents-navigation-20261209`.
+- Replaced the startup hard-coded conversation URL with ChatGPT home navigation, then added a bounded (up to 15 seconds) check for visible conversation links.
+- The navigation helper accepts only absolute URLs on `chatgpt.com` whose path begins with `/c/`; it navigates to the first visible matching conversation. If no valid link appears, it remains on ChatGPT home. It does not create a new conversation or alter the existing WebView2 profile.
+- Built the `win-x64` BrowserHost target successfully. Build emitted the pre-existing/unresolved MSB3277 WindowsBase version-conflict warning; no build failure occurred.
+- User launched AI Workstation and confirmed that ChatGPT opened an existing conversation from Recents automatically.
+- **Verified:** startup navigation change, successful win-x64 build, and successful user-observed navigation into an existing Recents conversation.
+- **Not yet verified:** that ChatGPT's visible DOM ordering is always chronological newest-first. Current implementation selects the first visible matching conversation link, so documentation and UI claims should not overstate this as guaranteed newest.
+- **Still unverified:** automated message delivery, reply capture, and AI-to-AI exchange.
